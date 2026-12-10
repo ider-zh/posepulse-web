@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手部遮挡检测</title>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+  <style>
+    video, canvas {
+      border: 2px solid black;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>手部遮挡脸部检测</h1>
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="output"></canvas>
+
+  <script>
+    const videoElement = document.getElementById('video');
+    const canvasElement = document.getElementById('output');
+    const canvasCtx = canvasElement.getContext('2d');
+
+    let lastDetectionTime = 0;
+    const detectionInterval = 1000; // 降低检测频率
+
+    function sendNotification(message) {
+        // 检查通知权限
+        if (!("Notification" in window)) {
+            console.error("浏览器不支持通知功能！");
+            return;
+        }
+
+        // 请求通知权限并发送通知
+        if (Notification.permission === "granted") {
+            new Notification("小动作提醒", { body: message });
+        } else if (Notification.permission !== "denied") {
+            Notification.requestPermission().then((permission) => {
+            if (permission === "granted") {
+                new Notification("小动作提醒", { body: message });
+            } else {
+                console.error("通知权限被拒绝！");
+            }
+            });
+        }
+    }
+
+    const isNear = (p1, p2, threshold = 50) => {
+        const distance = Math.sqrt((p1.x - p2.x) ** 2 + (p1.y - p2.y) ** 2);
+        return distance < threshold;
+    };
+    // 初始化手部检测模型
+    const hands = new Hands({
+      locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+    });
+    hands.setOptions({
+      maxNumHands: 1,
+      modelComplexity: 1,
+      minDetectionConfidence: 0.7,
+      minTrackingConfidence: 0.7
+    });
+
+    // 初始化面部检测模型
+    const faceMesh = new FaceMesh({
+      locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${file}`
+    });
+    faceMesh.setOptions({
+      maxNumFaces: 1,
+      minDetectionConfidence: 0.7,
+      minTrackingConfidence: 0.7
+    });
+
+    // 摄像头接入
+    const camera = new Camera(videoElement, {
+      onFrame:  
+      async () => {
+            const now = Date.now();
+            if (now - lastDetectionTime >= detectionInterval) {
+                lastDetectionTime = now; // 更新检测时间
+                await hands.send({ image: videoElement });
+                await faceMesh.send({ image: videoElement });
+            }
+        },
+    // async () => {
+    //         await hands.send({ image: videoElement });
+    //         await faceMesh.send({ image: videoElement });
+    //       },
+      width: 640,
+      height: 480,
+      frameRate: 1, // 设置帧率为 10fps
+    });
+    camera.start();
+
+    let faceKeypoints = null; // 保存面部关键点
+    faceMesh.onResults((results) => {
+      if (results.multiFaceLandmarks && results.multiFaceLandmarks[0]) {
+        faceKeypoints = results.multiFaceLandmarks[0];
+      }
+    });
+
+    hands.onResults((results) => {
+      canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+      canvasCtx.drawImage(videoElement, 0, 0, canvasElement.width, canvasElement.height);
+
+
+      if (results.multiHandLandmarks.length>0 && faceKeypoints) {
+        const hand = results.multiHandLandmarks[0]; // 获取检测到的手
+        const nose = faceKeypoints[1]; // 获取鼻子关键点
+        const forehead = faceKeypoints[10]; // 获取额头关键点
+        const faceBoundaryPoints = [10, 152, 234, 454, 323, 93].map((index) => faceKeypoints[index]); // 脸部区域关键点
+
+
+        // 将关键点坐标转换为像素
+        const nosePos = {
+          x: nose.x * canvasElement.width,
+          y: nose.y * canvasElement.height,
+        };
+        const foreheadPos = {
+          x: forehead.x * canvasElement.width,
+          y: forehead.y * canvasElement.height,
+        };
+
+        // 检测手指是否靠近鼻子或额头
+        hand.forEach((point, index) => {
+          const handPoint = {
+            x: point.x * canvasElement.width,
+            y: point.y * canvasElement.height,
+          };
+
+          // 鼻子检测
+          const distanceToNose = Math.sqrt(
+            (handPoint.x - nosePos.x) ** 2 + (handPoint.y - nosePos.y) ** 2
+          );
+          if (distanceToNose < 50) {
+            console.log(`手部遮挡鼻子！手点索引：${index}`);
+            sendNotification("检测到手在靠近鼻子！");
+          }
+
+          // 额头检测
+          const distanceToForehead = Math.sqrt(
+            (handPoint.x - foreheadPos.x) ** 2 + (handPoint.y - foreheadPos.y) ** 2
+          );
+          if (distanceToForehead < 50) {
+            console.log(`手部遮挡额头！手点索引：${index}`);
+            sendNotification("检测到手在靠近额头！");
+          }
+        });
+        
+        // 检测遮挡脸部
+        const faceObstructed = hand.some((handPoint) =>
+            faceBoundaryPoints.some((facePoint) => isNear(handPoint, facePoint))
+        );
+        if (faceObstructed) {
+            sendNotification("检测到手遮挡脸部！");
+            console.log(`检测到手遮挡脸部！`);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

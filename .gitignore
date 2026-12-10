@@ -1,0 +1,6 @@
+﻿node_modules/
+dist/
+*.local
+public/wasm/
+*.tsbuildinfo
+public/inference.js

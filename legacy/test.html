@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小动作检测</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/posenet"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    video, canvas {
+      margin-top: 10px;
+      border: 2px solid #000;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>小动作检测</h1>
+  <p>打开摄像头后，检测抓头发、挠鼻子等动作，并发送通知。</p>
+  <video id="video" autoplay playsinline muted width="640" height="480"></video>
+  <canvas id="output" width="640" height="480"></canvas>
+
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('output');
+    const ctx = canvas.getContext('2d');
+
+    async function setupCamera() {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { width: 640, height: 480 },
+        audio: false
+      });
+      video.srcObject = stream;
+      await new Promise((resolve) => video.onloadedmetadata = resolve);
+    }
+
+    async function initPoseNet() {
+      const net = await posenet.load();
+      return net;
+    }
+
+    function sendNotification(message) {
+      if (Notification.permission === "granted") {
+        new Notification("小动作提醒", { body: message });
+      } else if (Notification.permission !== "denied") {
+        Notification.requestPermission().then(permission => {
+          if (permission === "granted") {
+            new Notification("小动作提醒", { body: message });
+          }
+        });
+      }
+    }
+
+    function detectSmallActions(pose) {
+      if (!pose || !pose.keypoints) return;
+
+      const keypoints = pose.keypoints.reduce((map, kp) => {
+        if (kp.score > 0.5) {
+          map[kp.part] = kp;
+        }
+        return map;
+      }, {});
+
+      if (keypoints['leftWrist'] && keypoints['nose']) {
+        const { x: lwX, y: lwY } = keypoints['leftWrist'].position;
+        const { x: noseX, y: noseY } = keypoints['nose'].position;
+
+        const distanceToNose = Math.sqrt((lwX - noseX) ** 2 + (lwY - noseY) ** 2);
+
+        console.log('Detecting...',distanceToNose,keypoints);
+        if (distanceToNose < 50) {
+          sendNotification("检测到手在靠近鼻子！");
+        }
+      }
+    }
+
+    async function run() {
+      await setupCamera();
+      const net = await initPoseNet();
+
+      async function detect() {
+        const pose = await net.estimateSinglePose(video, { flipHorizontal: false });
+
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        detectSmallActions(pose);
+
+        setTimeout(() => requestAnimationFrame(detect), 1000); // 降低检测频率
+      }
+
+      detect();
+    }
+
+    run();
+  </script>
+</body>
+</html>
