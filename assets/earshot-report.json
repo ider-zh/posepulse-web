@@ -1,0 +1,4420 @@
+{
+  "generator": "https://github.com/Leonxlnx/earshot",
+  "version": "1.0.0",
+  "revision": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+  "renderApi": "earshot.sounds.registry.render",
+  "review": "26 two-take candidates; numerical waveform, Earshot audit and post-MP3 true-peak/loudness/edge checks; no claim of human listening; mono fold-down was re-levelled before encoding after measured stereo cancellation caused uneven output",
+  "mastering": {
+    "lowpassHz": 6500,
+    "fadeInMs": 3,
+    "fadeOutMs": 110,
+    "targetMomentaryMaxLufs": -21,
+    "truePeakCeilingDbfs": -4,
+    "format": "MP3 mono 44.1kHz 96kbps",
+    "monoBeforeFinalLoudness": true
+  },
+  "candidates": [
+    {
+      "id": "thumbs-amber",
+      "variant": 0,
+      "seed": 20261210,
+      "layers": [
+        {
+          "design": "success/rise",
+          "seed": 20261210,
+          "controls": {
+            "dur": 0.44639999999999996,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "C5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/rise",
+            "kind": "chime",
+            "seed": 20261210,
+            "dur_s": 0.446,
+            "peak_dbfs": -4.14,
+            "lufs_max": -14.0,
+            "pitch": "C5",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -14 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261217,
+          "controls": {
+            "dur": 0.48960000000000004,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "C4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261217,
+            "dur_s": 0.49,
+            "peak_dbfs": -5.57,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -14 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261224,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261224,
+            "dur_s": 0.241,
+            "peak_dbfs": -1.49,
+            "lufs_max": -17.6,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5196,
+        "truePeakDbfs": -12.27,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.913,
+        "dc": 9e-08,
+        "endPeak": 2.88e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -124.9,
+          "ring_z": 6.6,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 1.0,
+          "attack_ms": 2.75,
+          "t40_ms": 400.0,
+          "crest_db": 7.2,
+          "res_db": 20.8,
+          "res_hz": 1053,
+          "peak_dbfs": -12.28,
+          "live_ms": 488.75
+        },
+        "glide": {
+          "tonal_share": 0.69,
+          "rise_st": 3.1,
+          "from_s": 0.011,
+          "to_s": 0.111
+        },
+        "layers": {
+          "attacks": [
+            0.107
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/thumbs-amber-0.wav",
+      "reviewScore": 9e-06,
+      "structuralWarnings": [],
+      "wavSha256": "28f281f0110ff7c3d4fbe45c753271b688cb1fdb1ee7ad5759c46a792ec90e0a"
+    },
+    {
+      "id": "thumbs-amber",
+      "variant": 1,
+      "seed": 20261311,
+      "layers": [
+        {
+          "design": "success/rise",
+          "seed": 20261311,
+          "controls": {
+            "dur": 0.44639999999999996,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "C5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/rise",
+            "kind": "chime",
+            "seed": 20261311,
+            "dur_s": 0.446,
+            "peak_dbfs": -4.24,
+            "lufs_max": -14.0,
+            "pitch": "C5",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -13 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261318,
+          "controls": {
+            "dur": 0.48960000000000004,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "C4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261318,
+            "dur_s": 0.49,
+            "peak_dbfs": -7.6,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -12 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261325,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261325,
+            "dur_s": 0.247,
+            "peak_dbfs": -1.5,
+            "lufs_max": -17.7,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5202,
+        "truePeakDbfs": -11.741,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.906,
+        "dc": 1e-08,
+        "endPeak": 3.31e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -143.0,
+          "ring_z": 8.4,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 1.8,
+          "attack_ms": 102.0,
+          "t40_ms": 390.0,
+          "crest_db": 8.5,
+          "res_db": 22.0,
+          "res_hz": 1037,
+          "peak_dbfs": -11.76,
+          "live_ms": 487.25
+        },
+        "glide": {
+          "tonal_share": 0.69,
+          "rise_st": 3.1,
+          "from_s": 0.011,
+          "to_s": 0.116
+        },
+        "layers": {
+          "attacks": [
+            0.113
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/thumbs-amber-1.wav",
+      "reviewScore": 1e-06,
+      "structuralWarnings": [],
+      "wavSha256": "84c6b9e194f6e55b8bee874c824411fd04964a1cdc166d4a1c92a203388b7690"
+    },
+    {
+      "id": "thumbs-bounce",
+      "variant": 0,
+      "seed": 20261233,
+      "layers": [
+        {
+          "design": "coin/bright",
+          "seed": 20261233,
+          "controls": {
+            "dur": 0.4092,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "kalimba",
+            "pitch": "D5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "coin/bright",
+            "kind": "chime",
+            "seed": 20261233,
+            "dur_s": 0.409,
+            "peak_dbfs": -1.26,
+            "lufs_max": -14.1,
+            "pitch": "D5",
+            "voice": "kalimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -25 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/single",
+          "seed": 20261240,
+          "controls": {
+            "dur": 0.44880000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "D4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261240,
+            "dur_s": 0.449,
+            "peak_dbfs": -8.02,
+            "lufs_max": -14.0,
+            "pitch": "D4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -16 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261247,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261247,
+            "dur_s": 0.248,
+            "peak_dbfs": -1.45,
+            "lufs_max": -17.2,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.4769,
+        "truePeakDbfs": -8.432,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.212,
+        "dc": 2.9e-07,
+        "endPeak": 5.7e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -121.9,
+          "ring_z": 2.7,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.0,
+          "attack_ms": 68.25,
+          "t40_ms": 370.0,
+          "crest_db": 9.5,
+          "res_db": 14.6,
+          "res_hz": 582,
+          "peak_dbfs": -8.44,
+          "live_ms": 437.25
+        },
+        "glide": {
+          "tonal_share": 0.96,
+          "rise_st": 0.0,
+          "from_s": null,
+          "to_s": null
+        },
+        "layers": {
+          "attacks": [
+            0.077
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/thumbs-bounce-0.wav",
+      "reviewScore": 2.8999999999999997e-05,
+      "structuralWarnings": [],
+      "wavSha256": "d355364a8f8dfd004abd9a2c1fe8720d0fe9773379dd5616b5a7b4fbdd11545e"
+    },
+    {
+      "id": "thumbs-bounce",
+      "variant": 1,
+      "seed": 20261334,
+      "layers": [
+        {
+          "design": "coin/bright",
+          "seed": 20261334,
+          "controls": {
+            "dur": 0.4092,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "kalimba",
+            "pitch": "D5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "coin/bright",
+            "kind": "chime",
+            "seed": 20261334,
+            "dur_s": 0.409,
+            "peak_dbfs": -1.26,
+            "lufs_max": -14.1,
+            "pitch": "D5",
+            "voice": "kalimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -26 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/single",
+          "seed": 20261341,
+          "controls": {
+            "dur": 0.44880000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "D4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261341,
+            "dur_s": 0.449,
+            "peak_dbfs": -7.99,
+            "lufs_max": -14.0,
+            "pitch": "D4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -16 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261348,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261348,
+            "dur_s": 0.237,
+            "peak_dbfs": -1.43,
+            "lufs_max": -17.5,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.4767,
+        "truePeakDbfs": -8.568,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.213,
+        "dc": 3.3e-07,
+        "endPeak": 6.1e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -120.5,
+          "ring_z": 2.6,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.0,
+          "attack_ms": 67.25,
+          "t40_ms": 370.0,
+          "crest_db": 9.2,
+          "res_db": 14.6,
+          "res_hz": 582,
+          "peak_dbfs": -8.57,
+          "live_ms": 437.25
+        },
+        "glide": {
+          "tonal_share": 0.98,
+          "rise_st": 0.0,
+          "from_s": null,
+          "to_s": null
+        },
+        "layers": {
+          "attacks": [
+            0.077
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/thumbs-bounce-1.wav",
+      "reviewScore": 3.3e-05,
+      "structuralWarnings": [],
+      "wavSha256": "b1e087d02b3e0bd680a3904bef52daefe8c25c0f76e020c856648ba2972df0ea"
+    },
+    {
+      "id": "thumbs-chord",
+      "variant": 0,
+      "seed": 20261256,
+      "layers": [
+        {
+          "design": "success/fifth",
+          "seed": 20261256,
+          "controls": {
+            "dur": 0.48360000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "G4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/fifth",
+            "kind": "chime",
+            "seed": 20261256,
+            "dur_s": 0.484,
+            "peak_dbfs": -3.54,
+            "lufs_max": -14.0,
+            "pitch": "G4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -16 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261263,
+          "controls": {
+            "dur": 0.5304000000000001,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "G3"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261263,
+            "dur_s": 0.53,
+            "peak_dbfs": -8.02,
+            "lufs_max": -14.0,
+            "pitch": "G3",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -15 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261270,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261270,
+            "dur_s": 0.24,
+            "peak_dbfs": -1.39,
+            "lufs_max": -17.1,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5609,
+        "truePeakDbfs": -11.873,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.743,
+        "dc": 4e-08,
+        "endPeak": 2.17e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -129.0,
+          "ring_z": 5.2,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.3,
+          "attack_ms": 9.0,
+          "t40_ms": 420.0,
+          "crest_db": 8.1,
+          "res_db": 32.6,
+          "res_hz": 2977,
+          "peak_dbfs": -11.88,
+          "live_ms": 532.5
+        },
+        "glide": {
+          "tonal_share": 0.73,
+          "rise_st": 0.5,
+          "from_s": 0.061,
+          "to_s": 0.071
+        },
+        "layers": {
+          "attacks": [
+            0.133
+          ],
+          "count": 1,
+          "pre_swell_ms": 90.0
+        },
+        "context": {}
+      },
+      "path": "candidates/thumbs-chord-0.wav",
+      "reviewScore": 4e-06,
+      "structuralWarnings": [],
+      "wavSha256": "fe2b5c6d6e89e8e1f6323916a79d120280edccbb614a31d9f0de37675aa82f29"
+    },
+    {
+      "id": "thumbs-chord",
+      "variant": 1,
+      "seed": 20261357,
+      "layers": [
+        {
+          "design": "success/fifth",
+          "seed": 20261357,
+          "controls": {
+            "dur": 0.48360000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "G4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/fifth",
+            "kind": "chime",
+            "seed": 20261357,
+            "dur_s": 0.484,
+            "peak_dbfs": -3.76,
+            "lufs_max": -14.0,
+            "pitch": "G4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -17 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261364,
+          "controls": {
+            "dur": 0.5304000000000001,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "G3"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261364,
+            "dur_s": 0.53,
+            "peak_dbfs": -7.27,
+            "lufs_max": -14.0,
+            "pitch": "G3",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -15 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261371,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261371,
+            "dur_s": 0.246,
+            "peak_dbfs": -1.46,
+            "lufs_max": -17.6,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5606,
+        "truePeakDbfs": -10.902,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.758,
+        "dc": 4e-08,
+        "endPeak": 3.32e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -130.2,
+          "ring_z": 6.1,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.2,
+          "attack_ms": 17.5,
+          "t40_ms": 430.0,
+          "crest_db": 7.8,
+          "res_db": 32.7,
+          "res_hz": 2363,
+          "peak_dbfs": -10.91,
+          "live_ms": 533.25
+        },
+        "glide": {
+          "tonal_share": 0.45,
+          "rise_st": 0.5,
+          "from_s": 0.431,
+          "to_s": 0.441
+        },
+        "layers": {
+          "attacks": [
+            0.128
+          ],
+          "count": 1,
+          "pre_swell_ms": 85.0
+        },
+        "context": {}
+      },
+      "path": "candidates/thumbs-chord-1.wav",
+      "reviewScore": 4e-06,
+      "structuralWarnings": [],
+      "wavSha256": "29e3193443c28d999fcc24e8dc7c64f97940ec6a6ddf44661ca8d6fef560e82f"
+    },
+    {
+      "id": "heart-dewdrop",
+      "variant": 0,
+      "seed": 20261279,
+      "layers": [
+        {
+          "design": "notify/pair",
+          "seed": 20261279,
+          "controls": {
+            "dur": 0.4712,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "harp",
+            "pitch": "E5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/pair",
+            "kind": "chime",
+            "seed": 20261279,
+            "dur_s": 0.471,
+            "peak_dbfs": -3.79,
+            "lufs_max": -14.0,
+            "pitch": "E5",
+            "voice": "harp",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "tail",
+                  "msg": "the tail rises again by 6 dB (a second event, a roll or a double member)"
+                },
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -10 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/single",
+          "seed": 20261286,
+          "controls": {
+            "dur": 0.5168,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "C4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261286,
+            "dur_s": 0.517,
+            "peak_dbfs": -5.64,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -18 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261293,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261293,
+            "dur_s": 0.247,
+            "peak_dbfs": -1.46,
+            "lufs_max": -17.3,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5464,
+        "truePeakDbfs": -10.982,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -25.031,
+        "dc": 1e-08,
+        "endPeak": 2.06e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -144.6,
+          "ring_z": 13.2,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.5,
+          "attack_ms": 3.0,
+          "t40_ms": 290.0,
+          "crest_db": 8.0,
+          "res_db": 30.8,
+          "res_hz": 2503,
+          "peak_dbfs": -10.99,
+          "live_ms": 512.75
+        },
+        "glide": {
+          "tonal_share": 0.95,
+          "rise_st": 1.2,
+          "from_s": 0.026,
+          "to_s": 0.046
+        },
+        "layers": {
+          "attacks": [
+            0.033
+          ],
+          "count": 1,
+          "pre_swell_ms": 5.0
+        },
+        "context": {}
+      },
+      "path": "candidates/heart-dewdrop-0.wav",
+      "reviewScore": 1e-06,
+      "structuralWarnings": [],
+      "wavSha256": "fa695bb2bd977fb9566421fd6f863e31c28b8a03cd706f06597d9f6e9015ebee"
+    },
+    {
+      "id": "heart-dewdrop",
+      "variant": 1,
+      "seed": 20261380,
+      "layers": [
+        {
+          "design": "notify/pair",
+          "seed": 20261380,
+          "controls": {
+            "dur": 0.4712,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "harp",
+            "pitch": "E5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/pair",
+            "kind": "chime",
+            "seed": 20261380,
+            "dur_s": 0.471,
+            "peak_dbfs": -3.18,
+            "lufs_max": -14.0,
+            "pitch": "E5",
+            "voice": "harp",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "tail",
+                  "msg": "the tail rises again by 6 dB (a second event, a roll or a double member)"
+                },
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -12 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/single",
+          "seed": 20261387,
+          "controls": {
+            "dur": 0.5168,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "C4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261387,
+            "dur_s": 0.517,
+            "peak_dbfs": -6.18,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -17 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261394,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261394,
+            "dur_s": 0.246,
+            "peak_dbfs": -1.36,
+            "lufs_max": -16.9,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5467,
+        "truePeakDbfs": -10.098,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -25.027,
+        "dc": 0.0,
+        "endPeak": 2.49e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -166.8,
+          "ring_z": 12.5,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.6,
+          "attack_ms": 13.75,
+          "t40_ms": 300.0,
+          "crest_db": 8.0,
+          "res_db": 29.1,
+          "res_hz": 2503,
+          "peak_dbfs": -10.11,
+          "live_ms": 514.0
+        },
+        "glide": {
+          "tonal_share": 0.9,
+          "rise_st": 0.9,
+          "from_s": 0.011,
+          "to_s": 0.041
+        },
+        "layers": {
+          "attacks": [
+            0.237
+          ],
+          "count": 1,
+          "pre_swell_ms": 5.0
+        },
+        "context": {}
+      },
+      "path": "candidates/heart-dewdrop-1.wav",
+      "reviewScore": 0.0,
+      "structuralWarnings": [],
+      "wavSha256": "a8ed36f0e678e1c0cb7e837142ac1b4b29240adadb29b5cfc73435f52f2f7fe2"
+    },
+    {
+      "id": "heart-petal",
+      "variant": 0,
+      "seed": 20261302,
+      "layers": [
+        {
+          "design": "success/done",
+          "seed": 20261302,
+          "controls": {
+            "dur": 0.48360000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "A4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261302,
+            "dur_s": 0.484,
+            "peak_dbfs": -2.69,
+            "lufs_max": -14.0,
+            "pitch": "A4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -21 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/lift",
+          "seed": 20261309,
+          "controls": {
+            "dur": 0.5304000000000001,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "harp",
+            "pitch": "E5"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/lift",
+            "kind": "chime",
+            "seed": 20261309,
+            "dur_s": 0.53,
+            "peak_dbfs": -2.04,
+            "lufs_max": -14.0,
+            "pitch": "E5",
+            "voice": "harp",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261316,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261316,
+            "dur_s": 0.245,
+            "peak_dbfs": -1.51,
+            "lufs_max": -17.4,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5612,
+        "truePeakDbfs": -10.182,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.919,
+        "dc": 0.0,
+        "endPeak": 1e-08,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -152.7,
+          "ring_z": 13.8,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.7,
+          "attack_ms": 21.25,
+          "t40_ms": 510.0,
+          "crest_db": 9.0,
+          "res_db": 30.7,
+          "res_hz": 2230,
+          "peak_dbfs": -10.19,
+          "live_ms": 535.25
+        },
+        "glide": {
+          "tonal_share": 0.73,
+          "rise_st": 0.2,
+          "from_s": 0.166,
+          "to_s": 0.181
+        },
+        "layers": {
+          "attacks": [
+            0.043
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/heart-petal-0.wav",
+      "reviewScore": 0.0,
+      "structuralWarnings": [],
+      "wavSha256": "f547b724df2fe66d3be16635fee229abbc2621e3b936191a5c4af3943d7b701b"
+    },
+    {
+      "id": "heart-petal",
+      "variant": 1,
+      "seed": 20261403,
+      "layers": [
+        {
+          "design": "success/done",
+          "seed": 20261403,
+          "controls": {
+            "dur": 0.48360000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "A4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261403,
+            "dur_s": 0.484,
+            "peak_dbfs": -4.46,
+            "lufs_max": -14.0,
+            "pitch": "A4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -21 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/lift",
+          "seed": 20261410,
+          "controls": {
+            "dur": 0.5304000000000001,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "harp",
+            "pitch": "E5"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/lift",
+            "kind": "chime",
+            "seed": 20261410,
+            "dur_s": 0.53,
+            "peak_dbfs": -2.44,
+            "lufs_max": -14.0,
+            "pitch": "E5",
+            "voice": "harp",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -14 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261417,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261417,
+            "dur_s": 0.241,
+            "peak_dbfs": -1.37,
+            "lufs_max": -16.8,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5627,
+        "truePeakDbfs": -11.784,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.876,
+        "dc": 0.0,
+        "endPeak": 0.0,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -155.4,
+          "ring_z": 12.3,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.3,
+          "attack_ms": 7.5,
+          "t40_ms": 520.0,
+          "crest_db": 7.9,
+          "res_db": 30.6,
+          "res_hz": 2230,
+          "peak_dbfs": -11.79,
+          "live_ms": 535.75
+        },
+        "glide": {
+          "tonal_share": 0.78,
+          "rise_st": 0.2,
+          "from_s": 0.226,
+          "to_s": 0.311
+        },
+        "layers": {
+          "attacks": [
+            0.037
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/heart-petal-1.wav",
+      "reviewScore": 0.0,
+      "structuralWarnings": [],
+      "wavSha256": "c0967e3120c8e2b3ce5d698eccee875b1f42435ded2c7b692d5ab9bdbab81e30"
+    },
+    {
+      "id": "heart-kalimba",
+      "variant": 0,
+      "seed": 20261325,
+      "layers": [
+        {
+          "design": "notify/lift",
+          "seed": 20261325,
+          "controls": {
+            "dur": 0.44639999999999996,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "kalimba",
+            "pitch": "E5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/lift",
+            "kind": "chime",
+            "seed": 20261325,
+            "dur_s": 0.446,
+            "peak_dbfs": -1.0,
+            "lufs_max": -14.4,
+            "pitch": "E5",
+            "voice": "kalimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "notify/pair",
+          "seed": 20261332,
+          "controls": {
+            "dur": 0.48960000000000004,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "C4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/pair",
+            "kind": "chime",
+            "seed": 20261332,
+            "dur_s": 0.49,
+            "peak_dbfs": -8.13,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -18 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261339,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261339,
+            "dur_s": 0.248,
+            "peak_dbfs": -1.37,
+            "lufs_max": -16.7,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5192,
+        "truePeakDbfs": -8.193,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.658,
+        "dc": 1.1e-07,
+        "endPeak": 4.62e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -130.5,
+          "ring_z": 3.3,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.0,
+          "attack_ms": 4.0,
+          "t40_ms": 370.0,
+          "crest_db": 9.7,
+          "res_db": 14.0,
+          "res_hz": 654,
+          "peak_dbfs": -8.2,
+          "live_ms": 473.25
+        },
+        "glide": {
+          "tonal_share": 0.87,
+          "rise_st": 1.3,
+          "from_s": 0.356,
+          "to_s": 0.431
+        },
+        "layers": {
+          "attacks": [
+            0.122
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/heart-kalimba-0.wav",
+      "reviewScore": 1.1e-05,
+      "structuralWarnings": [],
+      "wavSha256": "b44eb00861ada7f7d3cb7ac53737cd3d66ad5f8a684d435533656902315c347c"
+    },
+    {
+      "id": "heart-kalimba",
+      "variant": 1,
+      "seed": 20261426,
+      "layers": [
+        {
+          "design": "notify/lift",
+          "seed": 20261426,
+          "controls": {
+            "dur": 0.44639999999999996,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "kalimba",
+            "pitch": "E5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/lift",
+            "kind": "chime",
+            "seed": 20261426,
+            "dur_s": 0.446,
+            "peak_dbfs": -1.2,
+            "lufs_max": -14.0,
+            "pitch": "E5",
+            "voice": "kalimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "notify/pair",
+          "seed": 20261433,
+          "controls": {
+            "dur": 0.48960000000000004,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "C4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/pair",
+            "kind": "chime",
+            "seed": 20261433,
+            "dur_s": 0.49,
+            "peak_dbfs": -8.06,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -17 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261440,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261440,
+            "dur_s": 0.243,
+            "peak_dbfs": -1.27,
+            "lufs_max": -17.4,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5184,
+        "truePeakDbfs": -7.879,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.658,
+        "dc": 1.7e-07,
+        "endPeak": 5.9e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -126.7,
+          "ring_z": 3.0,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.0,
+          "attack_ms": 7.0,
+          "t40_ms": 380.0,
+          "crest_db": 9.9,
+          "res_db": 14.0,
+          "res_hz": 885,
+          "peak_dbfs": -7.88,
+          "live_ms": 468.5
+        },
+        "glide": {
+          "tonal_share": 0.89,
+          "rise_st": 0.2,
+          "from_s": 0.451,
+          "to_s": 0.456
+        },
+        "layers": {
+          "attacks": [
+            0.117
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/heart-kalimba-1.wav",
+      "reviewScore": 1.7e-05,
+      "structuralWarnings": [],
+      "wavSha256": "1446aa68c97b4e12667ba6d1d6e982ddc38fed800d54c00949be530c7228bbb2"
+    },
+    {
+      "id": "hearts-bloom",
+      "variant": 0,
+      "seed": 20261348,
+      "layers": [
+        {
+          "design": "success/triad",
+          "seed": 20261348,
+          "controls": {
+            "dur": 0.5952,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "C4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/triad",
+            "kind": "figure",
+            "seed": 20261348,
+            "dur_s": 0.595,
+            "peak_dbfs": -6.96,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -18 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/fifth",
+          "seed": 20261355,
+          "controls": {
+            "dur": 0.6528,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "harp",
+            "pitch": "G4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/fifth",
+            "kind": "chime",
+            "seed": 20261355,
+            "dur_s": 0.653,
+            "peak_dbfs": -3.08,
+            "lufs_max": -14.0,
+            "pitch": "G4",
+            "voice": "harp",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -15 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261362,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261362,
+            "dur_s": 0.245,
+            "peak_dbfs": -1.29,
+            "lufs_max": -16.9,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.684,
+        "truePeakDbfs": -13.516,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -25.178,
+        "dc": 1e-08,
+        "endPeak": 3e-08,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -140.3,
+          "ring_z": 5.2,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 3.0,
+          "attack_ms": 1.75,
+          "t40_ms": 550.0,
+          "crest_db": 7.9,
+          "res_db": 25.9,
+          "res_hz": 2977,
+          "peak_dbfs": -13.52,
+          "live_ms": 658.75
+        },
+        "glide": {
+          "tonal_share": 0.7,
+          "rise_st": 0.2,
+          "from_s": 0.021,
+          "to_s": 0.031
+        },
+        "layers": {
+          "attacks": [
+            0.158
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/hearts-bloom-0.wav",
+      "reviewScore": 1e-06,
+      "structuralWarnings": [],
+      "wavSha256": "805aa71b41d2bbd13de5cf362a295f0d3589c5ef657d80422ffb36a10d253116"
+    },
+    {
+      "id": "hearts-bloom",
+      "variant": 1,
+      "seed": 20261449,
+      "layers": [
+        {
+          "design": "success/triad",
+          "seed": 20261449,
+          "controls": {
+            "dur": 0.5952,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "C4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/triad",
+            "kind": "figure",
+            "seed": 20261449,
+            "dur_s": 0.595,
+            "peak_dbfs": -5.36,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -18 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/fifth",
+          "seed": 20261456,
+          "controls": {
+            "dur": 0.6528,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "harp",
+            "pitch": "G4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/fifth",
+            "kind": "chime",
+            "seed": 20261456,
+            "dur_s": 0.653,
+            "peak_dbfs": -2.83,
+            "lufs_max": -14.0,
+            "pitch": "G4",
+            "voice": "harp",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -16 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261463,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261463,
+            "dur_s": 0.247,
+            "peak_dbfs": -1.3,
+            "lufs_max": -17.5,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.684,
+        "truePeakDbfs": -13.579,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -25.279,
+        "dc": 0.0,
+        "endPeak": 3e-08,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -151.2,
+          "ring_z": 5.3,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.1,
+          "attack_ms": 2.75,
+          "t40_ms": 420.0,
+          "crest_db": 9.0,
+          "res_db": 27.5,
+          "res_hz": 2934,
+          "peak_dbfs": -13.58,
+          "live_ms": 654.75
+        },
+        "glide": {
+          "tonal_share": 0.72,
+          "rise_st": 0.4,
+          "from_s": 0.341,
+          "to_s": 0.551
+        },
+        "layers": {
+          "attacks": [
+            0.253
+          ],
+          "count": 1,
+          "pre_swell_ms": 10.0
+        },
+        "context": {}
+      },
+      "path": "candidates/hearts-bloom-1.wav",
+      "reviewScore": 0.0,
+      "structuralWarnings": [],
+      "wavSha256": "0bb83f0adcd06b7a572f3c5974db7c11200b8e2b6e935aee2e10b8dd2952d266"
+    },
+    {
+      "id": "hearts-harmony",
+      "variant": 0,
+      "seed": 20261371,
+      "layers": [
+        {
+          "design": "success/fifth",
+          "seed": 20261371,
+          "controls": {
+            "dur": 0.5704,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "vibraphone",
+            "pitch": "F4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/fifth",
+            "kind": "chime",
+            "seed": 20261371,
+            "dur_s": 0.57,
+            "peak_dbfs": -8.55,
+            "lufs_max": -14.0,
+            "pitch": "F4",
+            "voice": "vibraphone",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -10 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/pair",
+          "seed": 20261378,
+          "controls": {
+            "dur": 0.6256,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "A4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/pair",
+            "kind": "chime",
+            "seed": 20261378,
+            "dur_s": 0.626,
+            "peak_dbfs": -6.08,
+            "lufs_max": -14.0,
+            "pitch": "A4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261385,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261385,
+            "dur_s": 0.247,
+            "peak_dbfs": -1.23,
+            "lufs_max": -16.6,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "tail",
+                  "msg": "the tail rises again by 6 dB (a second event, a roll or a double member)"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.6569,
+        "truePeakDbfs": -14.431,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.962,
+        "dc": 0.0,
+        "endPeak": 1.46e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -153.5,
+          "ring_z": 4.4,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.1,
+          "attack_ms": 8.25,
+          "t40_ms": 500.0,
+          "crest_db": 6.6,
+          "res_db": 18.1,
+          "res_hz": 526,
+          "peak_dbfs": -14.44,
+          "live_ms": 594.75
+        },
+        "glide": {
+          "tonal_share": 1.0,
+          "rise_st": 0.2,
+          "from_s": 0.116,
+          "to_s": 0.551
+        },
+        "layers": {
+          "attacks": [
+            0.113
+          ],
+          "count": 1,
+          "pre_swell_ms": 10.0
+        },
+        "context": {}
+      },
+      "path": "candidates/hearts-harmony-0.wav",
+      "reviewScore": 0.0,
+      "structuralWarnings": [],
+      "wavSha256": "5fa4ec2d8d80af8ebb4098fb309a74ae1ff80cf5fb886d00c9d1ee4d0ddc70a4"
+    },
+    {
+      "id": "hearts-harmony",
+      "variant": 1,
+      "seed": 20261472,
+      "layers": [
+        {
+          "design": "success/fifth",
+          "seed": 20261472,
+          "controls": {
+            "dur": 0.5704,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "vibraphone",
+            "pitch": "F4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/fifth",
+            "kind": "chime",
+            "seed": 20261472,
+            "dur_s": 0.57,
+            "peak_dbfs": -8.96,
+            "lufs_max": -14.0,
+            "pitch": "F4",
+            "voice": "vibraphone",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -9 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/pair",
+          "seed": 20261479,
+          "controls": {
+            "dur": 0.6256,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "A4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/pair",
+            "kind": "chime",
+            "seed": 20261479,
+            "dur_s": 0.626,
+            "peak_dbfs": -6.1,
+            "lufs_max": -14.0,
+            "pitch": "A4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261486,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261486,
+            "dur_s": 0.247,
+            "peak_dbfs": -1.28,
+            "lufs_max": -17.0,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.6558,
+        "truePeakDbfs": -14.728,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -25.012,
+        "dc": 2e-08,
+        "endPeak": 1.709e-05,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -139.3,
+          "ring_z": 3.7,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.2,
+          "attack_ms": 7.5,
+          "t40_ms": 500.0,
+          "crest_db": 6.4,
+          "res_db": 18.2,
+          "res_hz": 526,
+          "peak_dbfs": -14.73,
+          "live_ms": 591.5
+        },
+        "glide": {
+          "tonal_share": 0.99,
+          "rise_st": 0.2,
+          "from_s": 0.116,
+          "to_s": 0.561
+        },
+        "layers": {
+          "attacks": [
+            0.133
+          ],
+          "count": 1,
+          "pre_swell_ms": 15.0
+        },
+        "context": {}
+      },
+      "path": "candidates/hearts-harmony-1.wav",
+      "reviewScore": 2e-06,
+      "structuralWarnings": [],
+      "wavSha256": "87ef6c1f895738b9213bf4b26d1f96aed6259c9606b44b746e46101b22e03cfd"
+    },
+    {
+      "id": "hearts-starlight",
+      "variant": 0,
+      "seed": 20261394,
+      "layers": [
+        {
+          "design": "success/triad",
+          "seed": 20261394,
+          "controls": {
+            "dur": 0.5828,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "harp",
+            "pitch": "D5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/triad",
+            "kind": "figure",
+            "seed": 20261394,
+            "dur_s": 0.582,
+            "peak_dbfs": -2.9,
+            "lufs_max": -14.0,
+            "pitch": "D5",
+            "voice": "harp",
+            "checks": {
+              "ok": false,
+              "warnings": [
+                {
+                  "code": "rising_glide",
+                  "msg": "pitch climbs 7 semitones over 95 ms (0.07-0.16 s): a rising synth whip reads as cheap"
+                }
+              ],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -18 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261401,
+          "controls": {
+            "dur": 0.6392,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "D4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261401,
+            "dur_s": 0.639,
+            "peak_dbfs": -6.09,
+            "lufs_max": -14.0,
+            "pitch": "D4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -15 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261408,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261408,
+            "dur_s": 0.252,
+            "peak_dbfs": -1.37,
+            "lufs_max": -17.2,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.6699,
+        "truePeakDbfs": -10.679,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -25.272,
+        "dc": 5e-08,
+        "endPeak": 4.54e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": false,
+        "warnings": [
+          {
+            "code": "rising_glide",
+            "msg": "pitch climbs 7 semitones over 95 ms (0.07-0.16 s): a rising synth whip reads as cheap"
+          }
+        ],
+        "notes": [],
+        "summary": "sound: 1 warning: pitch climbs 7 semitones over 95 ms (0.07-0.16 s): a rising synth whip reads as cheap",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -131.9,
+          "ring_z": 8.4,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.3,
+          "attack_ms": 12.75,
+          "t40_ms": 400.0,
+          "crest_db": 7.7,
+          "res_db": 30.2,
+          "res_hz": 2934,
+          "peak_dbfs": -10.68,
+          "live_ms": 634.75
+        },
+        "glide": {
+          "tonal_share": 0.79,
+          "rise_st": 6.7,
+          "from_s": 0.066,
+          "to_s": 0.161
+        },
+        "layers": {
+          "attacks": [
+            0.253
+          ],
+          "count": 1,
+          "pre_swell_ms": 15.0
+        },
+        "context": {}
+      },
+      "path": "candidates/hearts-starlight-0.wav",
+      "reviewScore": 4.9999999999999996e-06,
+      "structuralWarnings": [],
+      "wavSha256": "1e814e92145242d36be20de292878efe8a517d81079784208b91bb3cce631a79"
+    },
+    {
+      "id": "hearts-starlight",
+      "variant": 1,
+      "seed": 20261495,
+      "layers": [
+        {
+          "design": "success/triad",
+          "seed": 20261495,
+          "controls": {
+            "dur": 0.5828,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "harp",
+            "pitch": "D5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "success/triad",
+            "kind": "figure",
+            "seed": 20261495,
+            "dur_s": 0.583,
+            "peak_dbfs": -1.78,
+            "lufs_max": -14.0,
+            "pitch": "D5",
+            "voice": "harp",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -17 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261502,
+          "controls": {
+            "dur": 0.6392,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "D4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261502,
+            "dur_s": 0.639,
+            "peak_dbfs": -5.09,
+            "lufs_max": -14.0,
+            "pitch": "D4",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -16 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261509,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261509,
+            "dur_s": 0.248,
+            "peak_dbfs": -1.4,
+            "lufs_max": -17.0,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "tail",
+                  "msg": "the tail rises again by 6 dB (a second event, a roll or a double member)"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.6688,
+        "truePeakDbfs": -8.449,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -25.118,
+        "dc": 4e-08,
+        "endPeak": 9.13e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -136.1,
+          "ring_z": 8.1,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 1.1,
+          "attack_ms": 6.25,
+          "t40_ms": 400.0,
+          "crest_db": 9.0,
+          "res_db": 31.3,
+          "res_hz": 2934,
+          "peak_dbfs": -8.45,
+          "live_ms": 634.25
+        },
+        "glide": {
+          "tonal_share": 0.9,
+          "rise_st": 3.2,
+          "from_s": 0.081,
+          "to_s": 0.261
+        },
+        "layers": {
+          "attacks": [
+            0.247
+          ],
+          "count": 1,
+          "pre_swell_ms": 10.0
+        },
+        "context": {}
+      },
+      "path": "candidates/hearts-starlight-1.wav",
+      "reviewScore": 4e-06,
+      "structuralWarnings": [],
+      "wavSha256": "8347e80461a67ee5a6b9ff10650024f20627920479a234d9af00c724871bcc40"
+    },
+    {
+      "id": "palm-welcome",
+      "variant": 0,
+      "seed": 20261417,
+      "layers": [
+        {
+          "design": "notify/lift",
+          "seed": 20261417,
+          "controls": {
+            "dur": 0.42160000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "C4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/lift",
+            "kind": "chime",
+            "seed": 20261417,
+            "dur_s": 0.422,
+            "peak_dbfs": -6.6,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -15 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/single",
+          "seed": 20261424,
+          "controls": {
+            "dur": 0.4624000000000001,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "G3"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261424,
+            "dur_s": 0.462,
+            "peak_dbfs": -4.83,
+            "lufs_max": -14.0,
+            "pitch": "G3",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261431,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261431,
+            "dur_s": 0.247,
+            "peak_dbfs": -1.47,
+            "lufs_max": -17.7,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.4914,
+        "truePeakDbfs": -12.624,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.173,
+        "dc": 0.0,
+        "endPeak": 2.5e-07,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -154.7,
+          "ring_z": 6.6,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.1,
+          "attack_ms": 3.75,
+          "t40_ms": 260.0,
+          "crest_db": 6.7,
+          "res_db": 15.6,
+          "res_hz": 1577,
+          "peak_dbfs": -12.63,
+          "live_ms": 435.75
+        },
+        "glide": {
+          "tonal_share": 0.98,
+          "rise_st": 0.8,
+          "from_s": 0.051,
+          "to_s": 0.091
+        },
+        "layers": {
+          "attacks": [
+            0.193
+          ],
+          "count": 1,
+          "pre_swell_ms": 35.0
+        },
+        "context": {}
+      },
+      "path": "candidates/palm-welcome-0.wav",
+      "reviewScore": 0.0,
+      "structuralWarnings": [],
+      "wavSha256": "49084bed658beece96ae2cea04edd08ba4dfe4f3b82ddc58cf09ada5804b5c92"
+    },
+    {
+      "id": "palm-welcome",
+      "variant": 1,
+      "seed": 20261518,
+      "layers": [
+        {
+          "design": "notify/lift",
+          "seed": 20261518,
+          "controls": {
+            "dur": 0.42160000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "C4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/lift",
+            "kind": "chime",
+            "seed": 20261518,
+            "dur_s": 0.422,
+            "peak_dbfs": -6.61,
+            "lufs_max": -14.0,
+            "pitch": "C4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -16 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "notify/single",
+          "seed": 20261525,
+          "controls": {
+            "dur": 0.4624000000000001,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "G3"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261525,
+            "dur_s": 0.462,
+            "peak_dbfs": -4.14,
+            "lufs_max": -14.0,
+            "pitch": "G3",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261532,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261532,
+            "dur_s": 0.246,
+            "peak_dbfs": -1.35,
+            "lufs_max": -17.3,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.4918,
+        "truePeakDbfs": -13.333,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.178,
+        "dc": 0.0,
+        "endPeak": 2.4e-07,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -160.1,
+          "ring_z": 4.6,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.8,
+          "attack_ms": 2.25,
+          "t40_ms": 290.0,
+          "crest_db": 6.2,
+          "res_db": 16.5,
+          "res_hz": 1577,
+          "peak_dbfs": -13.34,
+          "live_ms": 436.25
+        },
+        "glide": {
+          "tonal_share": 0.96,
+          "rise_st": 0.6,
+          "from_s": 0.141,
+          "to_s": 0.216
+        },
+        "layers": {
+          "attacks": [
+            0.188
+          ],
+          "count": 1,
+          "pre_swell_ms": 35.0
+        },
+        "context": {}
+      },
+      "path": "candidates/palm-welcome-1.wav",
+      "reviewScore": 0.0,
+      "structuralWarnings": [],
+      "wavSha256": "7238fa3bf77b0a8943181bb32c40befd91df03c67579a8ff3e87eadf5c1cb872"
+    },
+    {
+      "id": "fist-softknock",
+      "variant": 0,
+      "seed": 20261440,
+      "layers": [
+        {
+          "design": "notify/single",
+          "seed": 20261440,
+          "controls": {
+            "dur": 0.3596,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "D4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261440,
+            "dur_s": 0.36,
+            "peak_dbfs": -7.48,
+            "lufs_max": -14.0,
+            "pitch": "D4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -15 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261447,
+          "controls": {
+            "dur": 0.39440000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "D3"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261447,
+            "dur_s": 0.394,
+            "peak_dbfs": -3.9,
+            "lufs_max": -14.0,
+            "pitch": "D3",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -16 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261454,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261454,
+            "dur_s": 0.24,
+            "peak_dbfs": -1.61,
+            "lufs_max": -17.2,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.4255,
+        "truePeakDbfs": -14.15,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -23.498,
+        "dc": 1.1e-07,
+        "endPeak": 2.86e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -122.1,
+          "ring_z": 9.0,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.6,
+          "attack_ms": 40.5,
+          "t40_ms": 330.0,
+          "crest_db": 4.9,
+          "res_db": 15.7,
+          "res_hz": 287,
+          "peak_dbfs": -14.16,
+          "live_ms": 393.5
+        },
+        "glide": {
+          "tonal_share": 0.86,
+          "rise_st": 0.0,
+          "from_s": null,
+          "to_s": null
+        },
+        "layers": {
+          "attacks": [
+            0.087
+          ],
+          "count": 1,
+          "pre_swell_ms": 15.0
+        },
+        "context": {}
+      },
+      "path": "candidates/fist-softknock-0.wav",
+      "reviewScore": 1.1e-05,
+      "structuralWarnings": [],
+      "wavSha256": "abe9ce341afdd02269b0ef1defa4e012b2978ff5a393fc1d576ff04073037c8c"
+    },
+    {
+      "id": "fist-softknock",
+      "variant": 1,
+      "seed": 20261541,
+      "layers": [
+        {
+          "design": "notify/single",
+          "seed": 20261541,
+          "controls": {
+            "dur": 0.3596,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "D4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261541,
+            "dur_s": 0.36,
+            "peak_dbfs": -7.26,
+            "lufs_max": -14.0,
+            "pitch": "D4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -15 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261548,
+          "controls": {
+            "dur": 0.39440000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "D3"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261548,
+            "dur_s": 0.394,
+            "peak_dbfs": -4.7,
+            "lufs_max": -14.0,
+            "pitch": "D3",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -18 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261555,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261555,
+            "dur_s": 0.246,
+            "peak_dbfs": -1.39,
+            "lufs_max": -16.9,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.4254,
+        "truePeakDbfs": -13.08,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -23.498,
+        "dc": 1.1e-07,
+        "endPeak": 3.11e-06,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -122.4,
+          "ring_z": 6.4,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.4,
+          "attack_ms": 30.0,
+          "t40_ms": 330.0,
+          "crest_db": 4.9,
+          "res_db": 16.9,
+          "res_hz": 287,
+          "peak_dbfs": -13.09,
+          "live_ms": 388.0
+        },
+        "glide": {
+          "tonal_share": 0.96,
+          "rise_st": 0.0,
+          "from_s": null,
+          "to_s": null
+        },
+        "layers": {
+          "attacks": [
+            0.083
+          ],
+          "count": 1,
+          "pre_swell_ms": 15.0
+        },
+        "context": {}
+      },
+      "path": "candidates/fist-softknock-1.wav",
+      "reviewScore": 1.1e-05,
+      "structuralWarnings": [],
+      "wavSha256": "8789fa17b5b03dd2080b89247275f98c92f2352e73d2925aa0b6a75598fe70a6"
+    },
+    {
+      "id": "peace-twinkle",
+      "variant": 0,
+      "seed": 20261463,
+      "layers": [
+        {
+          "design": "like/twinkle",
+          "seed": 20261463,
+          "controls": {
+            "dur": 0.44639999999999996,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "kalimba",
+            "pitch": "G5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "like/twinkle",
+            "kind": "figure",
+            "seed": 20261463,
+            "dur_s": 0.446,
+            "peak_dbfs": -1.28,
+            "lufs_max": -14.1,
+            "pitch": "G5",
+            "voice": "kalimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "notify/pair",
+          "seed": 20261470,
+          "controls": {
+            "dur": 0.48960000000000004,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "G4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/pair",
+            "kind": "chime",
+            "seed": 20261470,
+            "dur_s": 0.49,
+            "peak_dbfs": -6.89,
+            "lufs_max": -14.0,
+            "pitch": "G4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -14 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261477,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261477,
+            "dur_s": 0.246,
+            "peak_dbfs": -1.38,
+            "lufs_max": -17.5,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5202,
+        "truePeakDbfs": -7.609,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.632,
+        "dc": 1.4e-07,
+        "endPeak": 1.04e-05,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -128.5,
+          "ring_z": 8.5,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.0,
+          "attack_ms": 5.75,
+          "t40_ms": 410.0,
+          "crest_db": 10.2,
+          "res_db": 15.6,
+          "res_hz": 1165,
+          "peak_dbfs": -7.61,
+          "live_ms": 477.75
+        },
+        "glide": {
+          "tonal_share": 0.88,
+          "rise_st": 0.0,
+          "from_s": null,
+          "to_s": null
+        },
+        "layers": {
+          "attacks": [
+            0.092
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/peace-twinkle-0.wav",
+      "reviewScore": 1.4000000000000001e-05,
+      "structuralWarnings": [],
+      "wavSha256": "4729d6c704125c26576cfc8b5ced5701d67b0d93efdc2cb61aa3a39e778ed794"
+    },
+    {
+      "id": "peace-twinkle",
+      "variant": 1,
+      "seed": 20261564,
+      "layers": [
+        {
+          "design": "like/twinkle",
+          "seed": 20261564,
+          "controls": {
+            "dur": 0.44639999999999996,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "kalimba",
+            "pitch": "G5"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "like/twinkle",
+            "kind": "figure",
+            "seed": 20261564,
+            "dur_s": 0.446,
+            "peak_dbfs": -1.32,
+            "lufs_max": -14.1,
+            "pitch": "G5",
+            "voice": "kalimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "notify/pair",
+          "seed": 20261571,
+          "controls": {
+            "dur": 0.48960000000000004,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "marimba",
+            "pitch": "G4"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "notify/pair",
+            "kind": "chime",
+            "seed": 20261571,
+            "dur_s": 0.49,
+            "peak_dbfs": -7.29,
+            "lufs_max": -14.0,
+            "pitch": "G4",
+            "voice": "marimba",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -14 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261578,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261578,
+            "dur_s": 0.247,
+            "peak_dbfs": -1.41,
+            "lufs_max": -17.2,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.5183,
+        "truePeakDbfs": -8.595,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -24.652,
+        "dc": 1e-07,
+        "endPeak": 1.442e-05,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -131.0,
+          "ring_z": 6.9,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.0,
+          "attack_ms": 2.25,
+          "t40_ms": 400.0,
+          "crest_db": 8.5,
+          "res_db": 16.2,
+          "res_hz": 1165,
+          "peak_dbfs": -8.6,
+          "live_ms": 480.25
+        },
+        "glide": {
+          "tonal_share": 0.87,
+          "rise_st": 0.0,
+          "from_s": null,
+          "to_s": null
+        },
+        "layers": {
+          "attacks": [
+            0.092
+          ],
+          "count": 1,
+          "pre_swell_ms": 20.0
+        },
+        "context": {}
+      },
+      "path": "candidates/peace-twinkle-1.wav",
+      "reviewScore": 9.999999999999999e-06,
+      "structuralWarnings": [],
+      "wavSha256": "0e566f61531af15bfe8cefc69b7073cc7bd0fa3238f2dc93bf1f564f892631fc"
+    },
+    {
+      "id": "point-focus",
+      "variant": 0,
+      "seed": 20261486,
+      "layers": [
+        {
+          "design": "notify/single",
+          "seed": 20261486,
+          "controls": {
+            "dur": 0.3844,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "glass_pluck",
+            "pitch": "A4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261486,
+            "dur_s": 0.384,
+            "peak_dbfs": -2.2,
+            "lufs_max": -14.0,
+            "pitch": "A4",
+            "voice": "glass_pluck",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261493,
+          "controls": {
+            "dur": 0.42160000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "A3"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261493,
+            "dur_s": 0.422,
+            "peak_dbfs": -4.03,
+            "lufs_max": -14.0,
+            "pitch": "A3",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -18 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261500,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261500,
+            "dur_s": 0.248,
+            "peak_dbfs": -1.25,
+            "lufs_max": -17.4,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.4505,
+        "truePeakDbfs": -9.917,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -23.957,
+        "dc": 8e-08,
+        "endPeak": 1.56e-05,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -131.1,
+          "ring_z": 4.0,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.0,
+          "attack_ms": 1.25,
+          "t40_ms": 410.0,
+          "crest_db": 6.2,
+          "res_db": 19.9,
+          "res_hz": 885,
+          "peak_dbfs": -9.92,
+          "live_ms": 407.75
+        },
+        "glide": {
+          "tonal_share": 0.96,
+          "rise_st": 0.5,
+          "from_s": 0.346,
+          "to_s": 0.371
+        },
+        "layers": {
+          "attacks": [
+            0.013
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/point-focus-0.wav",
+      "reviewScore": 8e-06,
+      "structuralWarnings": [],
+      "wavSha256": "0e97c8e3379fc3148cae2a59f6d6139be2fcab71b375a0482b1c48cc39230bb9"
+    },
+    {
+      "id": "point-focus",
+      "variant": 1,
+      "seed": 20261587,
+      "layers": [
+        {
+          "design": "notify/single",
+          "seed": 20261587,
+          "controls": {
+            "dur": 0.3844,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "glass_pluck",
+            "pitch": "A4"
+          },
+          "gainDb": 0,
+          "at": 0,
+          "render": {
+            "id": "notify/single",
+            "kind": "note",
+            "seed": 20261587,
+            "dur_s": 0.384,
+            "peak_dbfs": -1.49,
+            "lufs_max": -14.0,
+            "pitch": "A4",
+            "voice": "glass_pluck",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        },
+        {
+          "design": "success/done",
+          "seed": 20261594,
+          "controls": {
+            "dur": 0.42160000000000003,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2,
+            "voice": "felt_piano",
+            "pitch": "A3"
+          },
+          "gainDb": -10,
+          "at": 0.025,
+          "render": {
+            "id": "success/done",
+            "kind": "chime",
+            "seed": 20261594,
+            "dur_s": 0.422,
+            "peak_dbfs": -4.67,
+            "lufs_max": -14.0,
+            "pitch": "A3",
+            "voice": "felt_piano",
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": [
+                {
+                  "code": "truncated",
+                  "msg": "tail cut at -18 dB re peak: fade it out or render it longer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "design": "like/pop",
+          "seed": 20261601,
+          "controls": {
+            "dur": 0.2,
+            "bright": -0.3,
+            "hard": -0.4,
+            "space": -0.55,
+            "width": -0.5,
+            "energy": -0.2
+          },
+          "gainDb": -25,
+          "at": 0.015,
+          "render": {
+            "id": "like/pop",
+            "kind": "pop",
+            "seed": 20261601,
+            "dur_s": 0.247,
+            "peak_dbfs": -1.45,
+            "lufs_max": -17.6,
+            "ignored": [
+              "dur"
+            ],
+            "checks": {
+              "ok": true,
+              "warnings": [],
+              "notes": []
+            }
+          }
+        }
+      ],
+      "measurements": {
+        "duration": 0.4497,
+        "truePeakDbfs": -9.013,
+        "momentaryMaxLufs": -21.0,
+        "rmsDbfs": -23.972,
+        "dc": 1e-07,
+        "endPeak": 1.526e-05,
+        "clippedSamples": 0
+      },
+      "audit": {
+        "ok": true,
+        "warnings": [],
+        "notes": [],
+        "summary": "sound: clean",
+        "measures": {
+          "clicks": 0,
+          "edge_db": -240.0,
+          "clip_runs": 0,
+          "overs": 0,
+          "dc_db": -129.6,
+          "ring_z": 5.5,
+          "trunc_db": null,
+          "silence_ms": 0.0,
+          "bump_db": 0.0,
+          "attack_ms": 1.25,
+          "t40_ms": 410.0,
+          "crest_db": 6.5,
+          "res_db": 19.6,
+          "res_hz": 430,
+          "peak_dbfs": -9.02,
+          "live_ms": 409.5
+        },
+        "glide": {
+          "tonal_share": 0.89,
+          "rise_st": 0.5,
+          "from_s": 0.306,
+          "to_s": 0.326
+        },
+        "layers": {
+          "attacks": [
+            0.013
+          ],
+          "count": 1,
+          "pre_swell_ms": 0.0
+        },
+        "context": {}
+      },
+      "path": "candidates/point-focus-1.wav",
+      "reviewScore": 9.999999999999999e-06,
+      "structuralWarnings": [],
+      "wavSha256": "f61dcce50a7021e7330e4ea7c9b8944aaf6730860d4cf5b7be861e3386466fdc"
+    }
+  ],
+  "selected": [
+    {
+      "id": "thumbs-amber",
+      "variant": 1,
+      "seed": 20261311,
+      "file": "public/sounds/thumbs-amber.mp3",
+      "bytes": 6940,
+      "sha256": "78501b1f0bfdd94bf2ee11510dbd3be803f5d1d1382588156c049451cf830f02",
+      "decodedMeasurements": {
+        "duration": 0.5202,
+        "truePeakDbfs": -9.888,
+        "momentaryMaxLufs": -21.448,
+        "rmsDbfs": -22.188,
+        "dc": 2.97e-06,
+        "endPeak": 1.125e-05,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 755.6,
+        "energyBelow1200Fraction": 0.9981,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "thumbs-bounce",
+      "variant": 0,
+      "seed": 20261233,
+      "file": "public/sounds/thumbs-bounce.mp3",
+      "bytes": 6626,
+      "sha256": "b5c06e6c0d3b7201ebb6861f8ce212ed2aa533677f56024758a6b38f66916b28",
+      "decodedMeasurements": {
+        "duration": 0.4769,
+        "truePeakDbfs": -6.392,
+        "momentaryMaxLufs": -21.447,
+        "rmsDbfs": -21.658,
+        "dc": 5.13e-06,
+        "endPeak": 2.911e-05,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 623.9,
+        "energyBelow1200Fraction": 0.9978,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "thumbs-chord",
+      "variant": 0,
+      "seed": 20261256,
+      "file": "public/sounds/thumbs-chord.mp3",
+      "bytes": 7567,
+      "sha256": "42a9dac3b9a4463fd34cf12d2a55a8e1654b5fb57677b2ba09e0bed0621029dc",
+      "decodedMeasurements": {
+        "duration": 0.5609,
+        "truePeakDbfs": -8.32,
+        "momentaryMaxLufs": -21.442,
+        "rmsDbfs": -22.222,
+        "dc": 4.82e-06,
+        "endPeak": 1.468e-05,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 564.3,
+        "energyBelow1200Fraction": 0.9691,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "heart-dewdrop",
+      "variant": 1,
+      "seed": 20261380,
+      "file": "public/sounds/heart-dewdrop.mp3",
+      "bytes": 7253,
+      "sha256": "092d21bac3de0f00665d3adbaafdfd27f5465dd05c4e6c41f0689a09215f2253",
+      "decodedMeasurements": {
+        "duration": 0.5467,
+        "truePeakDbfs": -11.065,
+        "momentaryMaxLufs": -21.444,
+        "rmsDbfs": -22.443,
+        "dc": 1.3e-07,
+        "endPeak": 6.85e-06,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 764.1,
+        "energyBelow1200Fraction": 0.9395,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "heart-petal",
+      "variant": 0,
+      "seed": 20261302,
+      "file": "public/sounds/heart-petal.mp3",
+      "bytes": 7567,
+      "sha256": "6b1096fc6a3a2d088913ab50d1d0117ac06f4aebbb532b779786f35a13291ad3",
+      "decodedMeasurements": {
+        "duration": 0.5612,
+        "truePeakDbfs": -7.753,
+        "momentaryMaxLufs": -21.448,
+        "rmsDbfs": -22.6,
+        "dc": 3.04e-06,
+        "endPeak": 4.9e-07,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 803.8,
+        "energyBelow1200Fraction": 0.931,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "heart-kalimba",
+      "variant": 0,
+      "seed": 20261325,
+      "file": "public/sounds/heart-kalimba.mp3",
+      "bytes": 6940,
+      "sha256": "66d445452f2f9b612da6762f648b5f7e92c640b6585c2f61229465faa9c4bbf0",
+      "decodedMeasurements": {
+        "duration": 0.519,
+        "truePeakDbfs": -5.552,
+        "momentaryMaxLufs": -21.449,
+        "rmsDbfs": -22.103,
+        "dc": 5.67e-06,
+        "endPeak": 1.417e-05,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 693.1,
+        "energyBelow1200Fraction": 0.9979,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "hearts-bloom",
+      "variant": 1,
+      "seed": 20261449,
+      "file": "public/sounds/hearts-bloom.mp3",
+      "bytes": 9134,
+      "sha256": "e1fb19ab498b4e76e2e818a93c33277d74c64d4a9c89dba9d7ce00918a27104a",
+      "decodedMeasurements": {
+        "duration": 0.684,
+        "truePeakDbfs": -9.474,
+        "momentaryMaxLufs": -21.446,
+        "rmsDbfs": -22.65,
+        "dc": 6.2e-07,
+        "endPeak": 5.6e-07,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 513.5,
+        "energyBelow1200Fraction": 0.98,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "hearts-harmony",
+      "variant": 0,
+      "seed": 20261371,
+      "file": "public/sounds/hearts-harmony.mp3",
+      "bytes": 8507,
+      "sha256": "84762a28f7267297a1d878407ad28cb6dee85e4a13ca1574c1e14129864aafe7",
+      "decodedMeasurements": {
+        "duration": 0.651,
+        "truePeakDbfs": -12.935,
+        "momentaryMaxLufs": -21.445,
+        "rmsDbfs": -22.378,
+        "dc": 3e-08,
+        "endPeak": 9.34e-06,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 506.9,
+        "energyBelow1200Fraction": 0.9986,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "hearts-starlight",
+      "variant": 1,
+      "seed": 20261495,
+      "file": "public/sounds/hearts-starlight.mp3",
+      "bytes": 8821,
+      "sha256": "1aecc50e7cc6d0873ba8d609640b81ddf9ab07fefd0cafc0892e8f0b8760af64",
+      "decodedMeasurements": {
+        "duration": 0.6688,
+        "truePeakDbfs": -8.636,
+        "momentaryMaxLufs": -21.454,
+        "rmsDbfs": -22.586,
+        "dc": 5.1e-07,
+        "endPeak": 2.79e-06,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 467.6,
+        "energyBelow1200Fraction": 0.9771,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "palm-welcome",
+      "variant": 0,
+      "seed": 20261417,
+      "file": "public/sounds/palm-welcome.mp3",
+      "bytes": 6626,
+      "sha256": "1e089a842958fee4029e09e6fdef35484d88affc3ba872c513e6818e12537c13",
+      "decodedMeasurements": {
+        "duration": 0.4907,
+        "truePeakDbfs": -10.158,
+        "momentaryMaxLufs": -21.446,
+        "rmsDbfs": -21.588,
+        "dc": 2.8e-06,
+        "endPeak": 2.27e-06,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 328.2,
+        "energyBelow1200Fraction": 0.9895,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "fist-softknock",
+      "variant": 0,
+      "seed": 20261440,
+      "file": "public/sounds/fist-softknock.mp3",
+      "bytes": 5999,
+      "sha256": "5a65f2e2292d85a234b165f2f714df780fcf97b20b5d4171a54845ef616f2bde",
+      "decodedMeasurements": {
+        "duration": 0.4256,
+        "truePeakDbfs": -12.912,
+        "momentaryMaxLufs": -21.444,
+        "rmsDbfs": -20.924,
+        "dc": 4.1e-07,
+        "endPeak": 2.193e-05,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 300.2,
+        "energyBelow1200Fraction": 0.9981,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "peace-twinkle",
+      "variant": 1,
+      "seed": 20261564,
+      "file": "public/sounds/peace-twinkle.mp3",
+      "bytes": 6940,
+      "sha256": "d8084899a5d4cfed3b78d6b4f8baf27f1ef03c1dd6b2cd82358d861b25ac499f",
+      "decodedMeasurements": {
+        "duration": 0.5184,
+        "truePeakDbfs": -6.784,
+        "momentaryMaxLufs": -21.454,
+        "rmsDbfs": -22.113,
+        "dc": 3.996e-05,
+        "endPeak": 2.076e-05,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 705.1,
+        "energyBelow1200Fraction": 0.9959,
+        "energyAbove6500Fraction": 0.0
+      }
+    },
+    {
+      "id": "point-focus",
+      "variant": 0,
+      "seed": 20261486,
+      "file": "public/sounds/point-focus.mp3",
+      "bytes": 6313,
+      "sha256": "e858bafeb3df4cf4ee9cfb68fe80e5288c7bf5bf3bfdef28a3321f1f5168a428",
+      "decodedMeasurements": {
+        "duration": 0.4501,
+        "truePeakDbfs": -7.882,
+        "momentaryMaxLufs": -21.44,
+        "rmsDbfs": -21.371,
+        "dc": 2.65e-06,
+        "endPeak": 5.18e-06,
+        "clippedSamples": 0,
+        "spectralCentroidHz": 503.6,
+        "energyBelow1200Fraction": 0.985,
+        "energyAbove6500Fraction": 0.0
+      }
+    }
+  ],
+  "totalBytes": 95233,
+  "duplicateReview": {
+    "uniqueCandidateWaveforms": 26,
+    "uniqueSelectedMp3": 13,
+    "maxAbsoluteZeroAlignedWaveformCorrelation": 0.29669,
+    "scope": "No exact duplicates; correlation is an objective zero-aligned waveform check, not a perceptual listening score"
+  }
+}

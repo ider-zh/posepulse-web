@@ -1,4 +1,176 @@
 ﻿@import "tailwindcss";
+.landmark-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+.face-verification {
+  padding: 16px 22px;
+  border-top: 1px solid #29363f;
+  font-size: 11px;
+}
+.verification-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.verification-toggle small {
+  display: block;
+  color: #95a9b5;
+  font-size: 10px;
+  margin-top: 4px;
+}
+.face-load-status {
+  color: #a5bac4;
+  font-size: 10px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.face-load-status strong {
+  color: #81e5cd;
+}
+.face-load-status a {
+  color: #81e5cd;
+  text-decoration: underline;
+}
+.face-display-options {
+  padding: 0 22px 16px;
+  font-size: 11px;
+}
+.face-display-options label {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.face-display-options select {
+  background: #0c141b;
+  border: 1px solid #47655f;
+  border-radius: 7px;
+  padding: 6px 8px;
+  color: #e6edf1;
+}
+.face-display-options p {
+  color: #95a9b5;
+  font-size: 10px;
+  margin: 10px 0 0;
+  line-height: 1.8;
+}
+.occlusion-panel {
+  border-top: 1px solid #29363f;
+  padding: 18px 22px;
+}
+.ratio-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.ratio-heading h2 {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.ratio-heading h2 span {
+  color: #95a9b5;
+  font-size: 10px;
+  font-weight: 400;
+}
+.ratio-heading p,
+.ratio-caption {
+  color: #95a9b5;
+  font-size: 10px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+.ratio-heading > output {
+  color: #81e5cd;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.local-diagnostics {
+  border-top: 1px solid #29363f;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.local-diagnostics summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: #d5e2e7;
+}
+.local-diagnostics summary > span {
+  font-size: 9px;
+  color: #95a9b5;
+  margin-left: 8px;
+}
+.model-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 15px 0;
+}
+.model-counts > div {
+  background: #0c141b;
+  border-radius: 8px;
+  padding: 10px;
+}
+.model-counts dt {
+  color: #95a9b5;
+  font-size: 10px;
+}
+.model-counts dd {
+  margin: 7px 0 0;
+  font-size: 18px;
+}
+.model-counts small {
+  display: block;
+  font-size: 9px;
+  color: #95a9b5;
+  margin-top: 4px;
+}
+.tuning-control {
+  display: block;
+  margin: 15px 0;
+}
+.tuning-control > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+.tuning-control output {
+  color: #81e5cd;
+}
+.tuning-control input {
+  margin: 8px 0 0;
+}
+.model-error {
+  font-size: 11px;
+  color: #f5c96a;
+  overflow-wrap: anywhere;
+}
+.overlay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 22px 20px;
+  font-size: 12px;
+}
+.overlay-controls label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.overlay-controls small {
+  color: #95a9b5;
+  font-size: 10px;
+  margin-left: 5px;
+}
 @theme {
   --color-background: #0c141b;
   --color-foreground: #e6edf1;
@@ -238,6 +410,13 @@ h2 svg {
   right: 22px;
   border-bottom: 1px solid;
   border-right: 1px solid;
+}
+.camera-restore-note {
+  padding: 0 22px 14px;
+  margin: 0;
+  color: #95a9b5;
+  font-size: 10px;
+  line-height: 1.8;
 }
 .camera-footer {
   display: flex;
@@ -578,3 +757,31 @@ footer span {
     scroll-behavior: auto !important;
   }
 }
+.gesture-panel { margin-top: 22px; }
+.toaster [data-sonner-toast] { font-family: inherit; }
+.toaster [data-description] { color: #a4b7c2; }
+@media (prefers-reduced-motion: reduce) {
+  [data-sonner-toaster], [data-sonner-toast] { animation: none !important; transition: none !important; }
+}
+.gesture-card { position: relative; background: #13232b; min-width: 0; }
+.gesture-card h3 { color: #d8f8ed; }
+.gesture-confirmed { border-color: #6ee7c7; background: #183c39; }
+.gesture-art { height: 112px; position: relative; display: grid; place-items: center; color: #8ddbc6; overflow: hidden; }
+.gesture-illustration { width: 104px; height: 104px; }
+.gesture-effect { position: absolute; inset: 0; display: grid; place-items: center; font-size: 32px; font-weight: 700; color: #f9d297; text-shadow: 0 0 18px #ffb766; pointer-events: none; animation: gesture-rise .85s ease-out both; }
+.effect-finger_heart { color: #ffb6d0; animation-name: gesture-heart; }
+.effect-two_hand_heart { color: #f6a5d5; animation-name: gesture-bloom; letter-spacing: 10px; }
+.effect-open_palm { color: #95e4ef; font-size: 86px; animation-name: gesture-wave; }
+.effect-closed_fist { color: #e4bf8c; animation-name: gesture-knock; }
+.effect-peace { color: #c5b6ff; animation-name: gesture-stars; letter-spacing: 14px; }
+.effect-pointing_up { color: #ffe29c; animation-name: gesture-focus; font-size: 58px; }
+.gesture-progress { height: 4px; background: #30404a; border-radius: 4px; overflow: hidden; }
+.gesture-progress span { display: block; height: 100%; background: #72d8c5; }
+@keyframes gesture-rise { from { opacity: 1; transform: translateY(18px) scale(.8); } to { opacity: 0; transform: translateY(-38px) scale(1.2); } }
+@keyframes gesture-heart { from { opacity: 1; transform: scale(.6) rotate(-12deg); } 35% { transform: scale(1.4) rotate(8deg); } to { opacity: 0; transform: translateY(-32px); } }
+@keyframes gesture-bloom { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(1.8); } }
+@keyframes gesture-wave { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes gesture-knock { from { opacity: 1; transform: scale(1.6); } 30% { transform: scale(.8); } to { opacity: 0; transform: scale(1.1); } }
+@keyframes gesture-stars { from { opacity: 1; transform: scale(.5) rotate(-18deg); } to { opacity: 0; transform: scale(1.5) rotate(18deg); } }
+@keyframes gesture-focus { from { opacity: 1; transform: scale(.2); filter: blur(3px); } 40% { filter: blur(0); } to { opacity: 0; transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .gesture-effect { animation: none; opacity: .85; transform: none; } }

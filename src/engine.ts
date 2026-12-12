@@ -1,12 +1,15 @@
+import { gestureLabels, type Gesture } from "./gestures";
 export const labels = {
   empty: "画面无人",
   noface: "有人但未检测到脸",
   overlap: "手脸近似重叠",
   phone: "疑似看手机",
   drink: "估计饮水",
+  ...gestureLabels,
 };
-export type Kind = keyof typeof labels;
+export type Kind = "empty" | "noface" | "overlap" | "phone" | "drink";
 export type Settings = {
+  gestureRecognition: boolean;
   count: boolean;
   empty: boolean;
   noface: boolean;
@@ -14,15 +17,40 @@ export type Settings = {
   phone: boolean;
   drink: boolean;
   range: number;
+  faceOverlay: boolean;
+  faceMesh: boolean;
+  multiFace: boolean;
+  faceVerification: boolean;
+  faceBackend: "worker" | "main";
+  poseOverlay: boolean;
+  handsOverlay: boolean;
+  ratio: boolean;
+  overlapThreshold: number;
+  faceHoldMs: number;
+  resultMaxAgeMs: number;
+  sampleMs: number;
 };
 export const defaults: Settings = {
+  gestureRecognition: false,
   count: true,
   empty: true,
   noface: false,
   overlap: true,
   phone: false,
   drink: false,
-  range: 0.25,
+  range: 0,
+  faceOverlay: false,
+  faceMesh: true,
+  multiFace: false,
+  faceVerification: false,
+  faceBackend: "worker",
+  poseOverlay: false,
+  handsOverlay: false,
+  ratio: true,
+  overlapThreshold: 5,
+  faceHoldMs: 900,
+  resultMaxAgeMs: 1800,
+  sampleMs: 250,
 };
 export type Evidence = {
   people: number | null;
@@ -34,7 +62,7 @@ export type Evidence = {
 };
 export type PulseEvent = {
   id: string;
-  kind: Kind;
+  kind: Kind | Gesture;
   at: number;
   message: string;
 };
@@ -83,9 +111,10 @@ export class Engine {
   update(e: Evidence, now: number, config: Settings): PulseEvent[] {
     const events: PulseEvent[] = [];
     const elapsed = this.last === null ? 0 : now - this.last;
-    if (elapsed > 1800 || elapsed < 0 || e.people === null)
-      this.resetTracking();
-    const dt = this.last === null ? 0 : Math.min(1800, elapsed);
+    if (elapsed > config.resultMaxAgeMs || elapsed < 0) this.resetTracking();
+    if (e.people === null) this.seen = false;
+    const dt =
+      this.last === null ? 0 : Math.min(config.resultMaxAgeMs, elapsed);
     this.last = now;
     if (e.people !== null && e.people > 0) this.seen = true;
     const values: Record<Kind, boolean | null> = {

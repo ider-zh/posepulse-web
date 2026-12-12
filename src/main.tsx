@@ -1,4 +1,9 @@
-import React, { useRef, useState } from "react";
+import {Toaster} from "./components/ui/sonner";
+import {showLiveEventToasts} from "./event-toasts";
+import {EventFeed,NotificationRouter,deliveryText,EVENTS_KEY,loadHistory,saveHistory,isGestureEvent,loadGestureNotifications,saveGestureNotifications} from "./event-feed";
+import {GesturePanel} from "./gesture-panel";
+import {GestureAudio} from "./gesture-audio";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Activity,
@@ -16,29 +21,14 @@ import {
 } from "lucide-react";
 import { Button } from "./components/ui/button";
 import { Checkbox } from "./components/ui/checkbox";
-import { defaults, labels, type Settings, type PulseEvent } from "./engine";
+import { labels, type Settings, type PulseEvent } from "./engine";
 import { useObserver } from "./use-observer";
 import "./style.css";
-const storage = "posepulse-events-v1";
-function loadHistory(): PulseEvent[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(storage) || "[]");
-    return Array.isArray(value)
-      ? value
-          .filter(
-            (e) =>
-              e &&
-              typeof e.id === "string" &&
-              typeof e.at === "number" &&
-              Object.hasOwn(labels, e.kind) &&
-              typeof e.message === "string",
-          )
-          .slice(0, 100)
-      : [];
-  } catch {
-    return [];
-  }
-}
+import { LandmarkOverlay } from "./landmark-overlay";
+import { OcclusionPanel } from "./occlusion-panel";
+import { FaceVerificationPanel } from "./face-verification-panel";
+import { loadSettings, saveSettings } from "./settings-store";
+import { enableFaceAndHands } from "./model-requirements";
 const duration = (ms: number) =>
   `${Math.floor(ms / 60000)
     .toString()
@@ -46,35 +36,34 @@ const duration = (ms: number) =>
     .toString()
     .padStart(2, "0")}`;
 export function App() {
-  const [settings, setSettings] = useState(defaults);
+  const [settings, setSettings] = useState(loadSettings);
+  const [settingsSaved, setSettingsSaved] = useState(true);
+  useEffect(() => {
+    setSettingsSaved(saveSettings(settings));
+  }, [settings]);
   const [history, setHistory] = useState(loadHistory);
+  const feed=useRef<EventFeed|null>(null);if(!feed.current)feed.current=new EventFeed(history);
+  const router=useRef(new NotificationRouter());
+  const [historySaved,setHistorySaved]=useState(true);
+  const [historyFilter,setHistoryFilter]=useState('all');
+  const historyHeading=useRef<HTMLHeadingElement>(null);
+  const [gestureDelivery,setGestureDelivery]=useState(deliveryText.empty);
+  const [gestureNotifications,setGestureNotifications]=useState(loadGestureNotifications);
+  const [notificationPreferenceSaved,setNotificationPreferenceSaved]=useState(true);
+  const changeGestureNotifications=(enabled:boolean)=>{setGestureNotifications(enabled);setNotificationPreferenceSaved(saveGestureNotifications(enabled));};
+  const [audio] = useState(()=>new GestureAudio());
+  const [gestureEvent,setGestureEvent]=useState<PulseEvent|null>(null);
+  useEffect(()=>{if(!gestureEvent)return;const timer=setTimeout(()=>setGestureEvent(null),1000);return()=>clearTimeout(timer);},[gestureEvent]);
+  useEffect(()=>()=>audio.close(),[audio]);
   const [notice, setNotice] = useState("尚未启用系统通知");
-  const cooldown = useRef(0);
-  const observer = useObserver(settings, (events) => {
-    setHistory((prev) => {
-      const next = [...events, ...prev].slice(0, 100);
-      try {
-        localStorage.setItem(storage, JSON.stringify(next));
-      } catch {
-        /* Session remains usable without storage. */
-      }
-      return next;
-    });
-    setNotice(events.map((e) => e.message).join(" · "));
-    if (
-      Date.now() - cooldown.current > 10000 &&
-      "Notification" in window &&
-      Notification.permission === "granted"
-    ) {
-      cooldown.current = Date.now();
-      try {
-        new Notification("PosePulse 观察提醒", {
-          body: events.map((e) => e.message).join(" · "),
-        });
-      } catch {
-        setNotice("系统通知不可用，事件已显示在应用中。");
-      }
-    }
+  const observer = useObserver(settings, (input) => {
+    const events=feed.current!.accept(input);if(!events.length)return;
+    setHistory([...feed.current!.rows]);setHistorySaved(saveHistory(feed.current!.rows));
+    showLiveEventToasts(events);
+    try{audio.consume(events);}catch{audio.status='音频播放不可用，手势记录和提醒继续工作';}
+    const gesture=events.find(isGestureEvent);if(gesture){setGestureEvent(gesture);}
+    const outcome=router.current.deliver(events,gestureNotifications);
+    if(gesture)setGestureDelivery(deliveryText[outcome]);
   });
   const { video, engine, evidence, status, message, latency } = observer;
   const toggle = (key: keyof Settings, value: boolean | number) =>
@@ -82,10 +71,12 @@ export function App() {
   async function notifications() {
     if (!("Notification" in window)) {
       setNotice("浏览器不支持系统通知，应用内提醒始终可用。");
+      setGestureDelivery(deliveryText.unavailable);
       return;
     }
     try {
       const p = await Notification.requestPermission();
+      setGestureDelivery(p==='granted'?'系统通知已授权；只提醒之后的新确认手势':deliveryText.denied);
       setNotice(
         p === "granted"
           ? "系统通知已启用 · 10 秒提醒冷却"
@@ -93,8 +84,12 @@ export function App() {
       );
     } catch {
       setNotice("系统通知不可用 · 继续使用应用内提醒");
+      setGestureDelivery(deliveryText.failed);
     }
   }
+  const visibleHistory=history.filter(e=>historyFilter==='all'||(historyFilter==='gestures'?isGestureEvent(e):!isGestureEvent(e)));
+  const gestureCount=history.filter(isGestureEvent).length;
+  const showGestureHistory=()=>{setHistoryFilter('gestures');historyHeading.current?.scrollIntoView?.({behavior:'auto',block:'start'});historyHeading.current?.focus({preventScroll:true});};
   const options: [keyof Settings, string, string][] = [
     ["count", "当前人数", "显示画面内模型检测到的人数"],
     ["empty", "离开与画面无人", "首次检测到人后，记录无人时段"],
@@ -130,7 +125,9 @@ export function App() {
           <span className="session-tag">
             <span className={status === "running" ? "dot live" : "dot"} />
             {status === "running"
-              ? "正在观察"
+              ? evidence
+                ? "正在观察"
+                : "摄像头已开启"
               : status === "loading"
                 ? "正在准备"
                 : "待开始"}
@@ -156,6 +153,13 @@ export function App() {
                 aria-label="摄像头实时预览"
                 className={status === "idle" ? "invisible" : ""}
               />
+              <LandmarkOverlay
+                data={observer.overlays}
+                face={settings.faceOverlay || settings.faceVerification}
+                pose={settings.poseOverlay}
+                mesh={settings.faceMesh}
+                hands={settings.handsOverlay}
+              />
               {status === "idle" && (
                 <div className="camera-placeholder">
                   <div className="camera-symbol">
@@ -168,7 +172,11 @@ export function App() {
               )}
               <div className="viewport-label">
                 <span className="dot" />{" "}
-                {status === "running" ? "LIVE / 本地画面" : "CAMERA / 未在观察"}
+                {status === "running"
+                  ? evidence
+                    ? "LIVE / 本地画面"
+                    : "CAMERA / 等待新结果"
+                  : "CAMERA / 未在观察"}
               </div>
               <div className="corner top-left" />
               <div className="corner bottom-right" />
@@ -190,6 +198,95 @@ export function App() {
                 )}
               </div>
             </div>
+            <p className="camera-restore-note">{observer.restoreNote}</p>
+            <FaceVerificationPanel
+              stage={observer.faceStage}
+              capture={observer.capture}
+              age={latency}
+              reason={observer.resultReason}
+              status={status}
+              retry={observer.retryInference}
+              multiFace={settings.multiFace}
+              onMultiFace={(value) => toggle("multiFace", value)}
+              handStage={observer.handStage}
+              handStatus={observer.handStatus} runtime={observer.runtime}
+              onCombined={() => setSettings((s) => enableFaceAndHands(s))}
+            />
+            <div className="overlay-controls" aria-label="关键点显示设置">
+              <label>
+                <Checkbox
+                  checked={settings.handsOverlay}
+                  onCheckedChange={(v) => {
+                    if (v === true && settings.faceVerification)
+                      setSettings((s) => enableFaceAndHands(s));
+                    else toggle("handsOverlay", v === true);
+                  }}
+                />
+                <span>
+                  双手手指骨架 <small>蓝色 · 左右手模型标注</small>
+                </span>
+              </label>
+              <label>
+                <Checkbox
+                  checked={settings.faceOverlay}
+                  onCheckedChange={(v) => toggle("faceOverlay", v === true)}
+                />
+                <span>
+                  脸部关键点 <small>青绿色</small>
+                </span>
+              </label>
+              <label>
+                <Checkbox
+                  checked={settings.poseOverlay}
+                  onCheckedChange={(v) => toggle("poseOverlay", v === true)}
+                />
+                <span>
+                  身体姿态关键点 <small>金色 · 按需加载模型</small>
+                </span>
+              </label>
+              <label>
+                <Checkbox
+                  checked={settings.ratio}
+                  onCheckedChange={(v) => toggle("ratio", v === true)}
+                />
+                <span>
+                  显示实时手脸比例 <small>独立于事件阈值</small>
+                </span>
+              </label>
+            </div>
+            {(settings.faceOverlay || settings.faceVerification) && (
+              <div className="face-display-options">
+                <label>
+                  脸部显示样式{" "}
+                  <select
+                    aria-label="脸部显示样式"
+                    value={settings.faceMesh ? "mesh" : "contours"}
+                    onChange={(e) =>
+                      toggle("faceMesh", e.target.value === "mesh")
+                    }
+                  >
+                    <option value="mesh">完整面部网格 + 五官轮廓</option>
+                    <option value="contours">仅五官与脸部轮廓</option>
+                  </select>
+                </label>
+                <p role="status">
+                  {observer.overlays?.face.length
+                    ? `正在绘制 ${observer.overlays.face.length} 张脸 · ${observer.overlays.face[0].length} 个关键点`
+                    : observer.analysis?.diagnostics.models.face === "error"
+                      ? "脸部模型出错，展开诊断查看详情并重试"
+                      : "脸部显示已开启，但当前没有有效关键点；请查看脸部模型状态、脸数与结果年龄"}
+                </p>
+              </div>
+            )}
+            <OcclusionPanel
+              settings={settings}
+              analysis={observer.analysis}
+              latency={latency}
+              status={status}
+              change={toggle}
+              retry={observer.retryInference}
+              capture={observer.capture}
+            />
           </section>
           <aside className="panel settings">
             <div className="panel-title">
@@ -219,19 +316,24 @@ export function App() {
                 </label>
               ))}
               <label className="range-label" htmlFor="range">
-                手脸范围扩展 <span>{Math.round(settings.range * 100)}%</span>
+                重叠事件阈值 <span>{settings.overlapThreshold}%</span>
               </label>
               <input
                 id="range"
                 type="range"
-                min="0"
-                max="0.6"
-                step="0.05"
-                value={settings.range}
-                onChange={(e) => toggle("range", +e.target.value)}
+                min="1"
+                max="60"
+                step="1"
+                value={settings.overlapThreshold}
+                onChange={(e) => toggle("overlapThreshold", +e.target.value)}
                 disabled={!settings.overlap}
               />
-              <p className="tiny">调整设置会清除当前候选动作，累计统计保留。</p>
+              <p className="tiny">
+                {settingsSaved
+                  ? "设置自动保存在本浏览器，刷新后恢复。"
+                  : "浏览器存储不可用，设置仅在当前页面生效。"}{" "}
+                调整设置会清除候选动作，累计统计保留；摄像头恢复仅限原标签页刷新并符合权限条件。
+              </p>
             </div>
             <div className="notification">
               <Button variant="outline" onClick={() => void notifications()}>
@@ -241,6 +343,9 @@ export function App() {
             </div>
           </aside>
         </div>
+        <GesturePanel enabled={settings.gestureRecognition} onEnabled={v=>toggle("gestureRecognition",v)} audio={audio} live={observer.gestureStatus} event={gestureEvent} reason={observer.handStatus?.reason}
+          notifications={{enabled:gestureNotifications,change:changeGestureNotifications,request:()=>void notifications(),message:gestureDelivery+(notificationPreferenceSaved?'':'；通知偏好无法保存，仅本次生效')}}
+          onHistory={showGestureHistory} historyCount={gestureCount}/>
         <section className="stats">
           <div className="stat">
             <span>
@@ -304,29 +409,35 @@ export function App() {
           </div>
         </section>
         <div className="bottom-grid">
-          <section className="panel history">
+          <section className="panel history" aria-labelledby="event-history-heading">
             <div className="panel-title">
-              <h2>
+              <h2 id="event-history-heading" ref={historyHeading} tabIndex={-1}>
                 <History size={18} /> 事件记录{" "}
                 <span className="tiny">本机最近 100 条</span>
               </h2>
               <Button
                 variant="outline"
                 onClick={() => {
-                  setHistory([]);
+                  feed.current!.clear();setHistory([]);
                   try {
-                    localStorage.removeItem(storage);
+                    localStorage.removeItem(EVENTS_KEY);
+                    setHistorySaved(true);
                   } catch {
-                    /* optional storage */
+                    setHistorySaved(false);
                   }
                 }}
               >
-                清空记录
+                清空全部记录
               </Button>
             </div>
-            {history.length ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3">
+              <label className="tiny">记录筛选 <select aria-label="事件记录筛选" value={historyFilter} onChange={e=>setHistoryFilter(e.target.value)} className="rounded-lg border border-slate-600 bg-slate-900 px-2 py-2"><option value="all">全部事件</option><option value="gestures">仅手势确认</option><option value="behaviors">仅行为观察</option></select></label>
+              <span className="tiny">手势 {gestureCount} 条 · 本地最近 100 条，共用一份记录</span>
+              {!historySaved&&<p className="tiny" role="status">浏览器存储不可用，记录仅在当前页面保留。</p>}
+            </div>
+            {visibleHistory.length ? (
               <ol>
-                {history.map((e) => (
+                {visibleHistory.map((e) => (
                   <li key={e.id}>
                     <span className="event-icon">
                       <Activity size={15} />
@@ -334,19 +445,19 @@ export function App() {
                     <span>
                       {e.message}
                       <small>
-                        规则触发 ·{" "}
+                        {isGestureEvent(e)?'手势确认':'规则触发'} ·{" "}
                         {e.kind === "drink" ? "完整周期" : "持续至少 0.7 秒"}
                       </small>
                     </span>
-                    <time>{new Date(e.at).toLocaleString("zh-CN")}</time>
+                    <time dateTime={new Date(e.at).toISOString()}>{new Date(e.at).toLocaleString("zh-CN")}</time>
                   </li>
                 ))}
               </ol>
             ) : (
               <div className="empty-history">
                 <History size={26} />
-                <p>新的观察，从这里开始</p>
-                <small>满足检测条件后，事件会自动出现在这里。</small>
+                <p>{historyFilter==='gestures'?'暂无手势确认记录':'新的观察，从这里开始'}</p>
+                <small>满足检测条件后自动记录名称和确认时间；不保存画面或关键点。清空记录会删除全部筛选下的记录。</small>
               </div>
             )}
           </section>
@@ -384,6 +495,7 @@ export function App() {
           <span>PosePulse / 01</span>
         </footer>
       </main>
+      <Toaster/>
     </div>
   );
 }

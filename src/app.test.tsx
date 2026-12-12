@@ -4,6 +4,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./main";
 beforeEach(() => {
+  vi.stubGlobal("matchMedia",(media:string)=>({matches:false,media,addEventListener:vi.fn(),removeEventListener:vi.fn(),addListener:vi.fn(),removeListener:vi.fn()}));
   const values = new Map<string, string>();
   vi.stubGlobal("localStorage", {
     getItem: (k: string) => values.get(k) ?? null,
@@ -19,6 +20,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe("normal UI entry and browser capabilities", () => {
+  it("offers a unified content workflow without platform or verification toggles", async () => {
+    render(<App />);
+    await userEvent.click(screen.getByRole('button',{name:'显示脸部与双手'}));
+    expect(screen.queryByRole('checkbox',{name:/单脸手机验证/})).toBeNull();
+    expect(screen.queryByLabelText('验证运行位置')).toBeNull();
+    expect(
+      screen
+        .getByRole("checkbox", { name: /脸部关键点/ })
+        .getAttribute("aria-checked"),
+    ).toBe("true");
+    expect(screen.getByLabelText("普通脸部跟踪")).toBeTruthy();
+  });
   it("starts private and inactive, with agreed defaults and unknown person count", () => {
     const getUserMedia = vi.fn();
     Object.defineProperty(navigator, "mediaDevices", {
@@ -30,12 +43,9 @@ describe("normal UI entry and browser capabilities", () => {
       "找回节奏",
     );
     expect(screen.getByRole("button", { name: "开启摄像头" })).toBeTruthy();
-    expect(
-      screen
-        .getAllByRole("checkbox")
-        .map((e) => e.getAttribute("aria-checked")),
-    ).toEqual(["true", "true", "false", "true", "false", "false"]);
-    expect(screen.getByText("未知")).toBeTruthy();
+    for(const name of [/当前人数/,/离开与画面无人/,/手与脸近似重叠/,/显示实时手脸比例/])expect(screen.getByRole('checkbox',{name}).getAttribute('aria-checked')).toBe('true');
+    for(const name of [/脸部关键点/,/双手手指骨架/,/身体姿态关键点/])expect(screen.getByRole('checkbox',{name}).getAttribute('aria-checked')).toBe('false');
+    expect(screen.getAllByText("未知").length).toBeGreaterThan(0);
     expect(getUserMedia).not.toHaveBeenCalled();
   });
   it("keeps local use available after camera denial and requests notifications only by click", async () => {
@@ -55,7 +65,7 @@ describe("normal UI entry and browser capabilities", () => {
     await userEvent.click(screen.getByRole("button", { name: /开启摄像头/ }));
     await screen.findByText(/无法启动：.*Permission denied/);
     expect(screen.getByRole("button", { name: /开启摄像头/ })).toBeTruthy();
-    expect(screen.getByText("未知")).toBeTruthy();
+    expect(screen.getAllByText("未知").length).toBeGreaterThan(0);
     await userEvent.click(screen.getByRole("button", { name: /启用系统通知/ }));
     expect(await screen.findByText(/系统通知未授权/)).toBeTruthy();
     expect(getUserMedia).toHaveBeenCalledWith(
@@ -84,8 +94,13 @@ describe("normal UI entry and browser capabilities", () => {
   });
   it("disables nested no-face option when empty monitoring is off", async () => {
     render(<App />);
-    const checks = screen.getAllByRole("checkbox");
-    await userEvent.click(checks[1]);
-    expect(checks[2].hasAttribute("disabled")).toBe(true);
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: /离开与画面无人/ }),
+    );
+    expect(
+      screen
+        .getByRole("checkbox", { name: /有人但未检测到脸/ })
+        .hasAttribute("disabled"),
+    ).toBe(true);
   });
 });
