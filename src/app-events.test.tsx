@@ -5,7 +5,7 @@ import {render,screen,cleanup,act,fireEvent,within,waitFor} from '@testing-libra
 import userEvent from '@testing-library/user-event';
 import type {PulseEvent} from './engine';
 import {gestureLabels} from './gestures';
-import {EVENTS_KEY,GESTURE_NOTIFY_KEY} from './event-feed';
+import {EVENTS_KEY,GESTURE_NOTIFY_KEY,NOTIFY_KEY} from './event-feed';
 const bridge=vi.hoisted(()=>({sink:null as null|((e:PulseEvent[])=>void),settings:null as unknown}));
 vi.mock('./use-observer',async()=>{const {Engine}=await import('./engine');const {initialCapture}=await import('./media-frames');const engine=new Engine();return {useObserver:(settings:unknown,sink:(e:PulseEvent[])=>void)=>{bridge.sink=sink;bridge.settings=settings;return {video:{current:null},engine,status:'idle',message:'test',evidence:null,latency:0,overlays:null,analysis:null,capture:initialCapture,faceStage:null,handStage:null,handStatus:null,runtime:{backend:'worker',reason:'test',fallbacks:0,build:'test'},gestureStatus:{candidate:null,confirmed:null,releasing:false,progress:0},resultReason:'test',restoreNote:'test',retryInference:vi.fn(),start:vi.fn(),stop:vi.fn()};}};});
 import {App} from './main';
@@ -30,7 +30,21 @@ it('loads prior schema and gesture records without alert/audio replay, and offer
  await userEvent.click(screen.getByRole('button',{name:/查看手势记录/}));expect(screen.getByLabelText('事件记录筛选').getAttribute('value')??(screen.getByLabelText('事件记录筛选') as HTMLSelectElement).value).toBe('gestures');const history=screen.getByRole('region',{name:/事件记录/});expect(history.querySelectorAll('li')).toHaveLength(1);expect(within(history).getByText(/单手比心/)).toBeTruthy();expect(document.activeElement?.id).toBe('event-history-heading');unmount();render(<App/>);expect(screen.getByRole('region',{name:/事件记录/}).querySelectorAll('li')).toHaveLength(2);expect(sent).not.toHaveBeenCalled();
 });
 it('keeps notification preference independent of inference and audio, prompts only by click and never replays history',async()=>{
- const {sent,request}=notifications('denied');render(<App/>);const settings=bridge.settings;await userEvent.click(screen.getByRole('checkbox',{name:'手势系统通知'}));expect(bridge.settings).toBe(settings);expect(JSON.parse(localStorage.getItem(GESTURE_NOTIFY_KEY)!).enabled).toBe(false);act(()=>bridge.sink!([gesture()]));expect(sent).not.toHaveBeenCalled();await userEvent.click(screen.getByRole('button',{name:'授权手势系统通知'}));expect(request).toHaveBeenCalledOnce();expect(sent).not.toHaveBeenCalled();await userEvent.click(screen.getByRole('checkbox',{name:'手势系统通知'}));await userEvent.click(screen.getByRole('button',{name:'试听并解锁音效'}));expect(sent).not.toHaveBeenCalled();act(()=>bridge.sink!([gesture('fresh')]));expect(sent).toHaveBeenCalledOnce();expect(JSON.parse(localStorage.getItem(EVENTS_KEY)!)).toHaveLength(2);
+ const {sent,request}=notifications('denied');render(<App/>);const settings=bridge.settings;await userEvent.click(screen.getByRole('checkbox',{name:'系统通知（全部检测事件）'}));expect(bridge.settings).toBe(settings);expect(JSON.parse(localStorage.getItem(NOTIFY_KEY)!).enabled).toBe(false);act(()=>bridge.sink!([gesture()]));act(()=>bridge.sink!([gesture('drink-muted','drink')]));expect(sent).not.toHaveBeenCalled();await userEvent.click(screen.getByRole('button',{name:'启用系统通知'}));expect(request).toHaveBeenCalledOnce();expect(sent).not.toHaveBeenCalled();await userEvent.click(screen.getByRole('checkbox',{name:'系统通知（全部检测事件）'}));await userEvent.click(screen.getByRole('button',{name:'试听并解锁音效'}));expect(sent).not.toHaveBeenCalled();act(()=>bridge.sink!([gesture('fresh')]));expect(sent).toHaveBeenCalledOnce();expect(JSON.parse(localStorage.getItem(EVENTS_KEY)!)).toHaveLength(3);
+});
+
+it('migrates the old disabled notification preference and hides phone history while retaining other events',()=>{
+ localStorage.setItem(GESTURE_NOTIFY_KEY,JSON.stringify({version:1,enabled:false}));
+ localStorage.setItem(EVENTS_KEY,JSON.stringify([gesture('retired','phone'),gesture('kept','drink')]));
+ const {sent}=notifications();render(<App/>);
+ expect(screen.getByRole('checkbox',{name:'系统通知（全部检测事件）'}).getAttribute('aria-checked')).toBe('false');
+ expect(screen.queryByRole('checkbox',{name:/疑似看手机/})).toBeNull();
+ const history=screen.getByRole('region',{name:/事件记录/});expect(history.querySelectorAll('li')).toHaveLength(1);
+ expect(JSON.parse(localStorage.getItem(EVENTS_KEY)!)).toHaveLength(2);
+ act(()=>bridge.sink!([gesture('new-phone','phone'),gesture('new-drink','drink')]));
+ expect(sent).not.toHaveBeenCalled();expect(history.querySelectorAll('li')).toHaveLength(2);
+ expect(screen.getAllByRole('checkbox',{name:/识别手势/})).toHaveLength(1);
+ expect(screen.queryByRole('checkbox',{name:'手势系统通知'})).toBeNull();
 });
 it('stores no extra data and keeps an in-memory log if storage is blocked',()=>{notifications();render(<App/>);const write=vi.spyOn(localStorage,'setItem').mockImplementation(()=>{throw Error('blocked');});act(()=>bridge.sink!([{...gesture(),landmarks:[{x:1,y:1}]} as PulseEvent]));expect(screen.getByRole('region',{name:/事件记录/}).querySelectorAll('li')).toHaveLength(1);expect(screen.getByText(/记录仅在当前页面保留/)).toBeTruthy();expect(write.mock.calls.some(([,value])=>value.includes('landmarks'))).toBe(false);});
 

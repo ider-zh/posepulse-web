@@ -16,7 +16,7 @@
 
 此前“没有浏览器正样本验证”的限制已由上述独立 headless Chrome 测试补足；用户手机、移动端视觉和实际隐藏标签页仍未验证。历史检查如下。
 
-日期：2026-12-10。本次是 `???????` 的本地联调增强，保持原有 `http://127.0.0.1:5173/` Vite 服务可用，未推送本次改动。`AGENTS.md` 和 `legacy/` 未改动；初始版本的安装与发布记录仍适用于未变化的依赖。
+日期：2026-12-10。本节记录本仓库当时的本地联调增强，保持原有 `http://127.0.0.1:5173/` Vite 服务可用，当时未推送该批改动。`AGENTS.md` 和 `legacy/` 未改动；后续发布记录见本文末尾。
 
 ## 本次自动检查
 
@@ -67,3 +67,13 @@ Vite 现在 watch Worker 及其依赖，构建成功才通知刷新。测试模�
 Verified a clean export of the Git index in an isolated temporary directory: `npm ci` (0 vulnerabilities), `npm test` (16 files / 94 tests passed), and `npm run build` (TypeScript + Vite passed). Four local model byte counts and SHA-256 hashes passed the pinned preparation checks; all 13 bundled MP3 hashes passed the asset tests. Vite reports an advisory for a JavaScript chunk above 500 kB. No new phone hardware verification is claimed.
 
 The committed snapshot includes all source, manifests, lockfile, pinned models and runtime sounds. Generated WASM/worker files are reproduced from dependencies; fixture downloads and Python caches are excluded. Local account paths and LAN addresses were removed or replaced with documented placeholders. Secret-pattern and filename checks found no private keys, local proxy certificates or credential files in the staged snapshot. Remote history is retained by a normal fast-forward push.
+
+## Timeline, workspace screenshots and drinking diagnostics — 2026-12-12
+
+The final staged snapshot was exported to an isolated directory and verified with `npm ci` (0 vulnerabilities), 20 test files / 115 passing tests, and TypeScript + Vite production build. The clean dist contains 26 files, including four hash-verified models, 13 hash-verified MP3s, four package-matching WASM/loader files, the inference Worker and Cloudflare `_headers`; no browser fixtures. Every file is below 25 MiB; the largest is `wasm/vision_wasm_internal.wasm` at 11,453,626 bytes. A Vite JavaScript chunk above 500 kB remains an advisory.
+
+Real Chrome on the normal `http://127.0.0.1:5173/` entry passed the synthetic camera/observation-to-drink timeline path, click-triggered simulated directory authorization with real OPFS JPEG write, interrupted-frame unknown state, screenshot-off/no-replay after reload, 390px layout and served Worker/disk equality. The graph shares one time axis across people, drinking and gestures, offers 30m/1h/6h/24h/7d ranges, resizes ticks and clusters, and exposes individual event/screenshot details. Unit tests cover range boundaries, dense aggregation, known/unknown intervals, settings migration and screenshot failure paths.
+
+Real MediaPipe on the official woman_hands image canvas produced one face and two hands, correctly reported no vessel and recorded zero drinks. Warm processing took approximately 460–760ms per sample in that run; the 250ms setting is an additional post-inference gap. Real HandLandmarker/ObjectDetector fixtures also passed four gesture episodes plus one behavior event through a single Sonner root, independent sound and shared log, with no replay. All 13 MP3s decoded and played in Chrome; zero volume was silent. An earlier gesture check timed out during ongoing development, and the diagnostic rerun completed successfully.
+
+Reproducible geometry tests cover pixel-aspect consistency in portrait/landscape, lip-corner/tilted-container contact, a container beside the face, bare hands without a vessel, short sips, intermittent evidence and bounded lip/grip occlusion. They establish code-level fixes, not a measured real-camera drinking accuracy result. The user's reported camera drinking positive remains unconfirmed; no private camera images were collected. The native OS directory picker remains a manual step; the automated OPFS write used simulated authorization and must not be described as a native-directory authorization test. Cloudflare settings were documented against official build/image/limits docs; no Cloudflare deployment was created.

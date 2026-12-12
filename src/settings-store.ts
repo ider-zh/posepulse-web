@@ -52,7 +52,7 @@ export function validateSettings(input: unknown): Settings {
   }
   // Retire platform/debug overrides while preserving effective face visibility and content choices.
   if(input.faceVerification===true)result.faceOverlay=true;
-  result.faceVerification=false;result.faceBackend='worker';
+  result.faceVerification=false;result.faceBackend='worker';result.phone=false;
   return result;
 }
 export function loadSettings(store?: Store): Settings {

@@ -1,6 +1,9 @@
+import {EventSnapshots} from "./event-snapshots";
+import {PeopleTimeline,loadTimeline,saveTimeline,TIMELINE_KEY} from "./timeline";
+import {GraphicalTimeline} from "./graphical-timeline";
 import {Toaster} from "./components/ui/sonner";
 import {showLiveEventToasts} from "./event-toasts";
-import {EventFeed,NotificationRouter,deliveryText,EVENTS_KEY,loadHistory,saveHistory,isGestureEvent,loadGestureNotifications,saveGestureNotifications} from "./event-feed";
+import {EventFeed,NotificationRouter,deliveryText,EVENTS_KEY,loadHistory,saveHistory,isGestureEvent,loadSystemNotifications,saveSystemNotifications} from "./event-feed";
 import {GesturePanel} from "./gesture-panel";
 import {GestureAudio} from "./gesture-audio";
 import React, { useEffect, useRef, useState } from "react";
@@ -42,41 +45,63 @@ export function App() {
     setSettingsSaved(saveSettings(settings));
   }, [settings]);
   const [history, setHistory] = useState(loadHistory);
+  const [snapshots] = useState(() => new EventSnapshots());
+  const [, refreshSnapshots] = useState(0);
+  const [peopleTimeline] = useState(() => new PeopleTimeline(loadTimeline()));
+  const [intervals, setIntervals] = useState(peopleTimeline.rows);
+  const timelineStarted = useRef(false);
+  const [timelineSaved, setTimelineSaved] = useState(true);
   const feed=useRef<EventFeed|null>(null);if(!feed.current)feed.current=new EventFeed(history);
   const router=useRef(new NotificationRouter());
   const [historySaved,setHistorySaved]=useState(true);
   const [historyFilter,setHistoryFilter]=useState('all');
   const historyHeading=useRef<HTMLHeadingElement>(null);
-  const [gestureDelivery,setGestureDelivery]=useState(deliveryText.empty);
-  const [gestureNotifications,setGestureNotifications]=useState(loadGestureNotifications);
+  const [notificationDelivery,setNotificationDelivery]=useState(deliveryText.empty);
+  const [systemNotifications,setSystemNotifications]=useState(loadSystemNotifications);
   const [notificationPreferenceSaved,setNotificationPreferenceSaved]=useState(true);
-  const changeGestureNotifications=(enabled:boolean)=>{setGestureNotifications(enabled);setNotificationPreferenceSaved(saveGestureNotifications(enabled));};
+  const changeSystemNotifications=(enabled:boolean)=>{setSystemNotifications(enabled);setNotificationPreferenceSaved(saveSystemNotifications(enabled));};
   const [audio] = useState(()=>new GestureAudio());
   const [gestureEvent,setGestureEvent]=useState<PulseEvent|null>(null);
   useEffect(()=>{if(!gestureEvent)return;const timer=setTimeout(()=>setGestureEvent(null),1000);return()=>clearTimeout(timer);},[gestureEvent]);
   useEffect(()=>()=>audio.close(),[audio]);
   const [notice, setNotice] = useState("尚未启用系统通知");
   const observer = useObserver(settings, (input) => {
-    const events=feed.current!.accept(input);if(!events.length)return;
-    setHistory([...feed.current!.rows]);setHistorySaved(saveHistory(feed.current!.rows));
+    const events=feed.current!.accept(input.filter(e=>e.kind!=="phone"));if(!events.length)return;
+    if (snapshots.enabled) for (const event of events) {
+      feed.current!.updateSnapshot(event.id, {status:'pending',detail:'正在保存事件帧'});
+      const frame = observer.captureEventFrame?.() ?? Promise.resolve(null);
+      void snapshots.save(event, frame).then(result => {
+        feed.current!.updateSnapshot(event.id, result);
+        setHistory([...feed.current!.rows]); setHistorySaved(saveHistory(feed.current!.rows));
+      });
+    }
+    setHistory([...feed.current!.rows]); setHistorySaved(saveHistory(feed.current!.rows));
     showLiveEventToasts(events);
     try{audio.consume(events);}catch{audio.status='音频播放不可用，手势记录和提醒继续工作';}
     const gesture=events.find(isGestureEvent);if(gesture){setGestureEvent(gesture);}
-    const outcome=router.current.deliver(events,gestureNotifications);
-    if(gesture)setGestureDelivery(deliveryText[outcome]);
+    const outcome=router.current.deliver(events,systemNotifications);
+    setNotificationDelivery(deliveryText[outcome]);
   });
   const { video, engine, evidence, status, message, latency } = observer;
+  useEffect(() => {
+    if (status !== 'idle' || evidence) timelineStarted.current = true;
+    if (!timelineStarted.current) return;
+    const at = evidence ? Date.now() - latency : Date.now();
+    peopleTimeline.observe(settings.count ? evidence?.people ?? null : null, at, settings.resultMaxAgeMs);
+    setIntervals([...peopleTimeline.rows]);
+    setTimelineSaved(saveTimeline(peopleTimeline.rows));
+  }, [evidence, status, settings.count, settings.resultMaxAgeMs, peopleTimeline]);
   const toggle = (key: keyof Settings, value: boolean | number) =>
     setSettings((s) => ({ ...s, [key]: value }));
   async function notifications() {
     if (!("Notification" in window)) {
       setNotice("浏览器不支持系统通知，应用内提醒始终可用。");
-      setGestureDelivery(deliveryText.unavailable);
+      setNotificationDelivery(deliveryText.unavailable);
       return;
     }
     try {
       const p = await Notification.requestPermission();
-      setGestureDelivery(p==='granted'?'系统通知已授权；只提醒之后的新确认手势':deliveryText.denied);
+      setNotificationDelivery(p==='granted'?'系统通知已授权；只提醒之后的新确认事件':deliveryText.denied);
       setNotice(
         p === "granted"
           ? "系统通知已启用 · 10 秒提醒冷却"
@@ -84,10 +109,10 @@ export function App() {
       );
     } catch {
       setNotice("系统通知不可用 · 继续使用应用内提醒");
-      setGestureDelivery(deliveryText.failed);
+      setNotificationDelivery(deliveryText.failed);
     }
   }
-  const visibleHistory=history.filter(e=>historyFilter==='all'||(historyFilter==='gestures'?isGestureEvent(e):!isGestureEvent(e)));
+  const visibleHistory=history.filter(e=>e.kind!=='phone').filter(e=>historyFilter==='all'||(historyFilter==='gestures'?isGestureEvent(e):!isGestureEvent(e)));
   const gestureCount=history.filter(isGestureEvent).length;
   const showGestureHistory=()=>{setHistoryFilter('gestures');historyHeading.current?.scrollIntoView?.({behavior:'auto',block:'start'});historyHeading.current?.focus({preventScroll:true});};
   const options: [keyof Settings, string, string][] = [
@@ -95,8 +120,8 @@ export function App() {
     ["empty", "离开与画面无人", "首次检测到人后，记录无人时段"],
     ["noface", "有人但未检测到脸", "无人检测的子选项；可能是转头或遮挡"],
     ["overlap", "手与脸近似重叠", "根据二维范围估计，无法确认实际遮挡"],
-    ["phone", "疑似看手机", "手机靠近脸部与头部几何线索"],
-    ["drink", "估计饮水", "杯瓶靠近、停留、撤离的完整周期"],
+    ["drink", "估计饮水", "手持杯瓶靠近嘴部、停留、撤离的完整周期"],
+    ["gestureRecognition", "识别手势（点赞与比心等）", "与状态检测共用事件、提醒与时间轴"],
   ];
   return (
     <div className="shell">
@@ -291,7 +316,7 @@ export function App() {
           <aside className="panel settings">
             <div className="panel-title">
               <h2>
-                <SlidersHorizontal size={18} /> 检测设置
+                <SlidersHorizontal size={18} /> 检测与提醒
               </h2>
               <span className="tiny">随时调整</span>
             </div>
@@ -309,7 +334,7 @@ export function App() {
                   <span>
                     <strong>
                       {title}
-                      {(key === "phone" || key === "drink") && <em>启发式</em>}
+                      {key === "drink" && <em>启发式</em>}
                     </strong>
                     <small>{desc}</small>
                   </span>
@@ -336,15 +361,34 @@ export function App() {
               </p>
             </div>
             <div className="notification">
+              <label className="flex items-center gap-2 mb-3"><Checkbox checked={systemNotifications} onCheckedChange={v=>changeSystemNotifications(v===true)}/> 系统通知（全部检测事件）</label>
               <Button variant="outline" onClick={() => void notifications()}>
                 <Bell size={15} /> 启用系统通知 <ArrowUpRight size={14} />
               </Button>
               <p role="status">{notice}</p>
+              <p className="tiny" role="status">{systemNotifications?notificationDelivery:'系统通知已关闭；Sonner 提醒、独立音效与事件记录保留'}{notificationPreferenceSaved?'':'；通知偏好无法保存'}</p>
             </div>
           </aside>
         </div>
-        <GesturePanel enabled={settings.gestureRecognition} onEnabled={v=>toggle("gestureRecognition",v)} audio={audio} live={observer.gestureStatus} event={gestureEvent} reason={observer.handStatus?.reason}
-          notifications={{enabled:gestureNotifications,change:changeGestureNotifications,request:()=>void notifications(),message:gestureDelivery+(notificationPreferenceSaved?'':'；通知偏好无法保存，仅本次生效')}}
+        <section className="panel snapshot-settings p-5 space-y-3" aria-label="本地事件截图">
+          <h2>工作区 / 本地事件截图 <span className="tiny">默认关闭</span></h2>
+          <p className="tiny">授权后，仅将新确认事件的新鲜摄像头画面保存到所选目录，按日期／事件类型归档。不上传，不补存历史；画面可能包含个人信息。刷新后需重新授权。</p>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="outline" onClick={()=>void snapshots.choose().then(()=>refreshSnapshots(n=>n+1))}>{snapshots.enabled?'更换工作区目录':'连接到工作区'}</Button>
+            {snapshots.enabled&&<Button variant="outline" onClick={()=>{snapshots.disable();refreshSnapshots(n=>n+1);}}>断开工作区</Button>}
+          </div>
+          <p role="status">{snapshots.message}</p>
+          <p className="tiny">此工作区就是你选择的本地截图目录。仅在安全来源（HTTPS 或本机 localhost）且浏览器支持目录选择时可连接；权限取消或被拒绝时不会落盘。刷新后保持关闭，请重新连接。</p>
+        </section>
+        <section className="panel p-5 space-y-2" aria-label="饮水实时诊断">
+          <h2>饮水实时诊断 <span className="tiny">仅本地文字，不保存或上传图像</span></h2>
+          <p role="status" data-testid="drink-diagnostics">{!settings.drink?'饮水检测未开启':!evidence?'等待新鲜推理结果；请开启摄像头':engine.drinkPhase==='dwell'?'已确认靠嘴，等待容器可见撤离 350ms':engine.drinkPhase==='near'?`未达到确认时长：靠嘴至少 600ms；${evidence.drinkInfo?.reason??'正在确认'}`:engine.drinkPhase==='withdrawal'?'已确认，正在等待稳定撤离':engine.states.drink.count>0?`已记录 ${engine.states.drink.count} 次；${evidence.drinkInfo?.reason??'等待下一次'}`:evidence.drinkInfo?.reason??'等待容器、手与嘴部关联'}</p>
+          <p className="tiny">容器候选（模型输出 ≥0.20，采用 ≥0.25）：{evidence?.drinkInfo?.candidates.join(' / ')||'无'} · 脸 {evidence?.drinkInfo?.faces??'未知'} · 手 {evidence?.drinkInfo?.hands??'未知'} · {evidence?.drinkInfo?.personSource??'等待人物关联'}</p>
+          <p className="tiny" data-testid="drink-geometry">杯边缘到嘴唇最近距离 {evidence?.drinkInfo?.distancePx?.toFixed(1)??'未知'}px / 阈值 {evidence?.drinkInfo?.thresholdPx?.toFixed(1)??'未知'}px · 持杯 {evidence?.drinkInfo?.held?'已关联':'未关联'} · 靠嘴 {evidence?.drinkInfo?.near===true?'是':evidence?.drinkInfo?.near===false?'否':'未知'} · 嘴部参考 {evidence?.drinkInfo?.mouthSource??'无'}</p>
+          <p className="tiny">靠近累计 {engine.drinkPhase==='near'?Math.max(0,Math.round((engine.last??0)-engine.nearAt)):engine.drinkPhase==='dwell'||engine.drinkPhase==='withdrawal'?'≥600':0}ms / 确认 600ms · 撤离累计 {engine.drinkPhase==='withdrawal'?Math.max(0,Math.round((engine.last??0)-engine.withdrawalAt)):0}ms / 确认 350ms</p>
+          <p className="tiny">结果年龄 {latency}ms / 上限 {settings.resultMaxAgeMs}ms · 实际帧间隔 {evidence?.drinkInfo?.frameGapMs??'未知'}ms · 模型处理 {evidence?.drinkInfo?.processingMs??'未知'}ms · 推理后间隔 {settings.sampleMs}ms · 阶段 {engine.drinkPhase} · 已记录 {engine.states.drink.count} 次。仅本地文字诊断；模型完全未识别杯子时不会仅凭手碰脸推断饮水。</p>
+        </section>
+        <GesturePanel showEnableControl={false} enabled={settings.gestureRecognition} onEnabled={v=>toggle("gestureRecognition",v)} audio={audio} live={observer.gestureStatus} event={gestureEvent} reason={observer.handStatus?.reason}
           onHistory={showGestureHistory} historyCount={gestureCount}/>
         <section className="stats">
           <div className="stat">
@@ -401,7 +445,7 @@ export function App() {
               {!settings.drink
                 ? "检测未开启"
                 : !evidence || evidence.drinkNear === null
-                  ? "当前未知 · 需连续可见单个杯瓶与脸"
+                  ? "当前未知 · 需手持单个杯瓶与脸部线索"
                   : evidence.drinkNear
                     ? "杯瓶靠近嘴部 · 等待完整撤离"
                     : "杯瓶远离嘴部"}
@@ -412,15 +456,15 @@ export function App() {
           <section className="panel history" aria-labelledby="event-history-heading">
             <div className="panel-title">
               <h2 id="event-history-heading" ref={historyHeading} tabIndex={-1}>
-                <History size={18} /> 事件记录{" "}
-                <span className="tiny">本机最近 100 条</span>
+                <History size={18} /> 事件记录 / 时间轴{" "}
+                <span className="tiny">100 条事件 · 200 段人数状态</span>
               </h2>
               <Button
                 variant="outline"
                 onClick={() => {
-                  feed.current!.clear();setHistory([]);
+                  feed.current!.clear();setHistory([]);peopleTimeline.clear();setIntervals([]);
                   try {
-                    localStorage.removeItem(EVENTS_KEY);
+                    localStorage.removeItem(EVENTS_KEY);localStorage.removeItem(TIMELINE_KEY);
                     setHistorySaved(true);
                   } catch {
                     setHistorySaved(false);
@@ -435,39 +479,16 @@ export function App() {
               <span className="tiny">手势 {gestureCount} 条 · 本地最近 100 条，共用一份记录</span>
               {!historySaved&&<p className="tiny" role="status">浏览器存储不可用，记录仅在当前页面保留。</p>}
             </div>
-            {visibleHistory.length ? (
-              <ol>
-                {visibleHistory.map((e) => (
-                  <li key={e.id}>
-                    <span className="event-icon">
-                      <Activity size={15} />
-                    </span>
-                    <span>
-                      {e.message}
-                      <small>
-                        {isGestureEvent(e)?'手势确认':'规则触发'} ·{" "}
-                        {e.kind === "drink" ? "完整周期" : "持续至少 0.7 秒"}
-                      </small>
-                    </span>
-                    <time dateTime={new Date(e.at).toISOString()}>{new Date(e.at).toLocaleString("zh-CN")}</time>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <div className="empty-history">
-                <History size={26} />
-                <p>{historyFilter==='gestures'?'暂无手势确认记录':'新的观察，从这里开始'}</p>
-                <small>满足检测条件后自动记录名称和确认时间；不保存画面或关键点。清空记录会删除全部筛选下的记录。</small>
-              </div>
-            )}
+            {(!timelineSaved)&&<p className="tiny px-5" role="status">人数时间轴无法持久保存，仅本次页面保留。</p>}
+            <GraphicalTimeline events={visibleHistory} intervals={historyFilter==='gestures'?[]:intervals}/>
+
           </section>
           <section className="panel details">
             <h2>观察摘要</h2>
-            {(["noface", "phone"] as const).map((k) => (
+            {(["noface"] as const).map((k) => (
               <div key={k}>
                 <span>
                   {labels[k]}
-                  {k === "phone" ? "（启发式）" : ""}
                 </span>
                 <strong>
                   {engine.states[k].count} 次 ·{" "}
@@ -491,7 +512,7 @@ export function App() {
         </div>
         <footer>
           <ShieldCheck size={15} />{" "}
-          仅保存事件文字与时间到本浏览器。画面与关键点不持久保存。
+          事件和人数区间保存在本浏览器。仅主动授权后保存事件截图到本地目录，不上传画面。
           <span>PosePulse / 01</span>
         </footer>
       </main>

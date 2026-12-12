@@ -1,3 +1,5 @@
+import type { SnapshotStatus } from "./event-snapshots";
+import type {DrinkInfo} from './drink-evidence';
 import { gestureLabels, type Gesture } from "./gestures";
 export const labels = {
   empty: "画面无人",
@@ -59,12 +61,16 @@ export type Evidence = {
   phone: boolean | null;
   drinkNear: boolean | null;
   vessel: boolean;
+  drinkHeld?: boolean;
+  drinkPerson?: boolean;
+  drinkInfo?: DrinkInfo;
 };
 export type PulseEvent = {
   id: string;
   kind: Kind | Gesture;
   at: number;
   message: string;
+  snapshot?: SnapshotStatus;
 };
 type Episode = {
   candidate: number | null;
@@ -96,11 +102,14 @@ export class Engine {
   drinkPhase: "idle" | "away" | "near" | "dwell" | "withdrawal" = "idle";
   nearAt = 0;
   withdrawalAt = 0;
+  drinkMissingAt: number | null = null;
+  lastDrinkAt: number | null = null;
   resetTracking() {
     this.last = null;
     this.previous = {};
     this.seen = false;
     this.drinkPhase = "idle";
+    this.drinkMissingAt = null;
     Object.values(this.states).forEach((s) => {
       s.active = false;
       s.candidate = null;
@@ -121,7 +130,7 @@ export class Engine {
       empty: e.people === null ? null : this.seen && e.people === 0,
       noface: e.noface,
       overlap: e.overlap,
-      phone: e.phone,
+      phone: null,
       drink: e.drinkNear,
     };
     const emit = (kind: Kind) =>
@@ -133,7 +142,7 @@ export class Engine {
       });
     for (const kind of ["empty", "noface", "overlap", "phone"] as Kind[]) {
       const s = this.states[kind];
-      const enabled = config[kind] && (kind !== "noface" || config.empty);
+      const enabled = kind !== "phone" && config[kind] && (kind !== "noface" || config.empty);
       const value = enabled ? values[kind] : null;
       // Time is accrued only between two consecutive positive, bounded-age observations.
       if (value === true && this.previous[kind] === true && s.active) {
@@ -167,25 +176,38 @@ export class Engine {
       this.previous[kind] = value;
     }
     // A full cycle requires a visible vessel away, approach, dwell, then visible withdrawal.
-    if (!config.drink || e.people !== 1 || !e.vessel || e.drinkNear === null)
-      this.drinkPhase = "idle";
-    else if (!e.drinkNear) {
+    if (!config.drink || (e.people !== 1 && !e.drinkPerson) || (e.people !== null && e.people > 1)) {
+      this.drinkPhase = "idle"; this.drinkMissingAt = null;
+    } else if (!e.vessel || e.drinkNear === null || e.drinkHeld === false) {
+      this.drinkMissingAt ??= now - dt;
+      if (now - this.drinkMissingAt > Math.min(1600,config.resultMaxAgeMs)) this.drinkPhase = "idle";
+    } else {
+      if (this.drinkMissingAt !== null) {
+        const gap = now - this.drinkMissingAt;
+        if (gap > Math.min(1600,config.resultMaxAgeMs)) this.drinkPhase = "idle";
+        // Missing frames never contribute dwell/withdrawal duration.
+        this.nearAt += gap; this.withdrawalAt += gap;
+        this.drinkMissingAt = null;
+      }
+      if (!e.drinkNear) {
       if (this.drinkPhase === "dwell") {
         this.drinkPhase = "withdrawal";
         this.withdrawalAt = now;
       } else if (this.drinkPhase === "withdrawal") {
-        if (now - this.withdrawalAt >= 600) {
+        if (now - this.withdrawalAt >= 350) {
           this.states.drink.count++;
+          this.lastDrinkAt = now;
           emit("drink");
           this.drinkPhase = "away";
         }
       } else this.drinkPhase = "away";
-    } else if (this.drinkPhase === "away") {
+    } else if (this.drinkPhase === "away" || this.drinkPhase === "idle") {
       this.drinkPhase = "near";
       this.nearAt = now;
-    } else if (this.drinkPhase === "near" && now - this.nearAt >= 1000)
+    } else if (this.drinkPhase === "near" && now - this.nearAt >= 600)
       this.drinkPhase = "dwell";
     else if (this.drinkPhase === "withdrawal") this.drinkPhase = "dwell";
+    }
     return events;
   }
 }

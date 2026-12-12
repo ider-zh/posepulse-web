@@ -1,0 +1,21 @@
+/models/*
+  Content-Type: application/octet-stream
+
+/wasm/vision_wasm_internal.wasm
+  Content-Type: application/wasm
+
+/wasm/vision_wasm_nosimd_internal.wasm
+  Content-Type: application/wasm
+
+/wasm/vision_wasm_internal.js
+  Content-Type: application/javascript
+
+/wasm/vision_wasm_nosimd_internal.js
+  Content-Type: application/javascript
+
+/inference.js
+  Content-Type: application/javascript
+  Cache-Control: no-cache
+
+/sounds/*
+  Content-Type: audio/mpeg

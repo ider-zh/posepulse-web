@@ -1,3 +1,4 @@
+import {DrinkTracker,isDrinkContainer} from "./drink-evidence";
 import {
   FilesetResolver,
   ObjectDetector,
@@ -81,7 +82,7 @@ export function createVisionRunner(
     emit({ type: "hand-stage", data: handStage });
   };
   let recentFace: RecentFace | undefined;
-  let lastVessel: { x: number; y: number } | undefined;
+  const drinkTracker = new DrinkTracker();
   let lastCaptured = -Infinity,
     lastEpoch = -1;
   async function ensureModels(settings: Settings) {
@@ -114,8 +115,8 @@ export function createVisionRunner(
             ),
           },
           runningMode: "IMAGE",
-          scoreThreshold: 0.45,
-          maxResults: 20,
+          scoreThreshold: 0.2,
+          maxResults: 40,
         }),
       face: () =>
         createFaceModel(vision, faceSource, faceVideo, backend, reportFace),
@@ -201,6 +202,7 @@ export function createVisionRunner(
     framesReceived++;
     try {
       const settings: Settings = data.settings;
+      const frameGapMs=Number.isFinite(lastCaptured)?Math.max(0,data.captured-lastCaptured):0;
       reportFace({ mode: faceVideoEnabled(settings) ? "VIDEO" : "IMAGE" });
       if (
         data.epoch !== lastEpoch ||
@@ -208,8 +210,8 @@ export function createVisionRunner(
         data.captured <= lastCaptured
       ) {
         recentFace = undefined;
-        lastVessel = undefined;
-      }
+        drinkTracker.reset();
+        }
       lastEpoch = data.epoch;
       lastCaptured = data.captured;
     const required = await ensureModels(settings);
@@ -286,7 +288,7 @@ export function createVisionRunner(
       );
       const pose = detect("pose", (m) => m.detect(image).landmarks);
       const people = detected
-        ? detected.filter((d) => d.categories[0].categoryName === "person")
+        ? detected.filter((d) => d.categories[0].categoryName === "person" && d.categories[0].score >= .45)
             .length
         : null;
       const measured =
@@ -309,28 +311,13 @@ export function createVisionRunner(
               recent: undefined,
             };
       recentFace = measured.recent;
-      const single = people === 1 && face?.length === 1;
-      const f = single ? face![0] : undefined;
-      const find = (names: string[]) =>
-        (detected ?? [])
-          .filter((d) => names.includes(d.categories[0].categoryName))
-          .map((d) => d.boundingBox!)
-          .filter(Boolean);
-      const center = (b: ReturnType<typeof find>[number]) => ({
-        x: (b.originX + b.width / 2) / image.width,
-        y: (b.originY + b.height / 2) / image.height,
-      });
-      const vessels = find(["cup", "bottle"]),
-        phones = find(["cell phone"]);
-      const v = vessels.length === 1 ? center(vessels[0]) : undefined;
-      const continuous =
-        v &&
-        lastVessel &&
-        Math.hypot(v.x - lastVessel.x, v.y - lastVessel.y) < 0.25;
-      const mouth = f?.[13],
-        faceWidth = f
-          ? Math.max(...f.map((p) => p.x)) - Math.min(...f.map((p) => p.x))
-          : 0;
+      const containerCandidates = (detected ?? []).filter(d => ['cup','bottle','wine glass'].includes(d.categories[0].categoryName));
+      const vessels = containerCandidates.filter(d => isDrinkContainer(d.categories[0].categoryName,d.categories[0].score) && d.boundingBox).map(d => ({
+        x: d.boundingBox!.originX / image.width, y: d.boundingBox!.originY / image.height,
+        width: d.boundingBox!.width / image.width, height: d.boundingBox!.height / image.height,
+      }));
+      const drinking=drinkTracker.update(people, face, hand, vessels, data.captured, containerCandidates.map(d=>`${d.categories[0].categoryName}: ${d.categories[0].score.toFixed(2)}`),image.width,image.height);
+      Object.assign(drinking.drinkInfo,{frameGapMs:Math.round(frameGapMs),processingMs:Math.round(performance.now()-processingStarted)});
       const evidence: Evidence = {
         people,
         noface:
@@ -338,24 +325,9 @@ export function createVisionRunner(
             ? face.length === 0
             : null,
         overlap: overlapEvent(measured.value, settings.overlapThreshold),
-        phone:
-          f && detected
-            ? phones.some((p) => {
-                const c = center(p);
-                return (
-                  Math.hypot(c.x - f[1].x, c.y - f[1].y) < 0.45 &&
-                  f[1].y - (f[33].y + f[263].y) / 2 > 0.035
-                );
-              })
-            : null,
-        drinkNear:
-          mouth && v && continuous
-            ? Math.hypot(v.x - mouth.x, v.y - mouth.y) <
-              Math.max(0.1, faceWidth * 0.7)
-            : null,
-        vessel: !!v && !!continuous,
+        phone: null,
+        ...drinking,
       };
-      lastVessel = v;
       const diagnostics: Diagnostics = {
         counts: {
           people,

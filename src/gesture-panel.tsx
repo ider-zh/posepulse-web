@@ -8,11 +8,11 @@ import {gestureLabels,type Gesture,type GestureEpisodes} from './gestures';
 import {builtinSounds} from './gesture-sounds';
 import type {PulseEvent} from './engine';
 export const gestureHints:Record<Gesture,string>={thumbs_up:'拇指朝上，其余四指收拢；手掌完整入镜。',finger_heart:'拇指与弯曲食指的指尖靠近，其余三指收拢。',two_hand_heart:'双手食指在上、拇指在下相接，围出心形。',open_palm:'掌心朝向镜头，五指展开，避免侧向手掌。',closed_fist:'四指收进掌心，拇指贴近拳面，避免拇指外伸。',peace:'食指和中指朝上分开呈 V，其余手指收拢。',pointing_up:'只伸直食指朝上，其余三指弯曲，拇指收拢。'};
-type Props={enabled:boolean;onEnabled:(value:boolean)=>void;audio:GestureAudio;live?:ReturnType<GestureEpisodes['snapshot']>;event?:PulseEvent|null;reason?:string;notifications?:{enabled:boolean;change:(value:boolean)=>void;request:()=>void;message:string};onHistory?:()=>void;historyCount?:number};
-export function GesturePanel({enabled,onEnabled,audio,live,event,reason,notifications,onHistory,historyCount}:Props){
+type Props={showEnableControl?:boolean;enabled:boolean;onEnabled:(value:boolean)=>void;audio:GestureAudio;live?:ReturnType<GestureEpisodes['snapshot']>;event?:PulseEvent|null;reason?:string;notifications?:{enabled:boolean;change:(value:boolean)=>void;request:()=>void;message:string};onHistory?:()=>void;historyCount?:number};
+export function GesturePanel({showEnableControl=true,enabled,onEnabled,audio,live,event,reason,notifications,onHistory,historyCount}:Props){
  const [,refresh]=useReducer(n=>n+1,0);
  return <section className="panel gesture-panel p-5 space-y-4" aria-label="手势识别与音效">
-  <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="flex items-center gap-2"><Hand size={18}/> 手势识别与音效</h2><label className="flex items-center gap-3"><Checkbox checked={enabled} onCheckedChange={v=>onEnabled(v===true)}/> 识别手势（点赞与比心等）</label></div>
+  <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="flex items-center gap-2"><Hand size={18}/> 手势识别与音效</h2>{showEnableControl&&<label className="flex items-center gap-3"><Checkbox checked={enabled} onCheckedChange={v=>onEnabled(v===true)}/> 识别手势（点赞与比心等）</label>}</div>
   <p className="tiny">同一手部模型 · 保持约 0.7 秒确认，松开约 0.6 秒重触发 · 双手比心优先，一次只确认一个手势。二维启发式可能误判，指尖捏合也可能被识别为比心。</p>
   <div className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-700 p-3">
    <label className="flex items-center gap-2"><Checkbox checked={audio.enabled} onCheckedChange={v=>{audio.configure(v===true,audio.volume);refresh();}}/><Volume2 size={16}/> 手势音效</label>

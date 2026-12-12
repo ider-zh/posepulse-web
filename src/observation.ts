@@ -142,7 +142,7 @@ export function analysisFromObservation(o: ObservationV1): Analysis {
     diagnostics: {
       counts: {
         people:
-          o.models.objects.value?.filter((x) => x.label === "person").length ??
+          o.models.objects.value?.filter((x) => x.label === "person" && x.score >= .45).length ??
           null,
         faces: o.models.face.value?.length ?? null,
         hands: o.models.hands.value?.length ?? null,

@@ -485,7 +485,7 @@ input[type="range"] {
   border-top: 1px solid #29363f;
   padding: 18px 22px;
 }
-.notification button {
+.notification > button {
   width: 100%;
   font-size: 11px;
 }
@@ -785,3 +785,37 @@ footer span {
 @keyframes gesture-stars { from { opacity: 1; transform: scale(.5) rotate(-18deg); } to { opacity: 0; transform: scale(1.5) rotate(18deg); } }
 @keyframes gesture-focus { from { opacity: 1; transform: scale(.2); filter: blur(3px); } 40% { filter: blur(0); } to { opacity: 0; transform: scale(1.3); } }
 @media (prefers-reduced-motion: reduce) { .gesture-effect { animation: none; opacity: .85; transform: none; } }
+/* Event history keeps native scrolling and a single column on small screens. */
+.history .event-timeline { padding: 0 1.25rem 1.25rem; list-style: none; }
+.history .event-timeline li { display: flex; align-items: flex-start; gap: .9rem; position: relative; padding: 1rem 0; border-bottom: 1px solid var(--border, #253442); }
+.timeline-marker { display: grid; place-items: center; flex: 0 0 2rem; height: 2rem; border-radius: 50%; background: #173a3e; color: #8cddd2; }
+.timeline-content { min-width: 0; flex: 1; display: grid; gap: .4rem; }
+.history .timeline-content time { margin-left: 0; max-width: none; text-align: left; white-space: normal; }
+.timeline-content strong { font-size: .9rem; font-weight: 500; }
+.timeline-content p, .timeline-content time, .snapshot-status { font-size: .75rem; color: #a7b6c3; overflow-wrap: anywhere; }
+.timeline-unknown .timeline-marker { background: #303944; color: #bbc4ce; }
+.snapshot-saved { color: #85d7b2; }
+.snapshot-failed { color: #f3ba85; }
+.snapshot-settings { margin-top: 1rem; margin-bottom: 1rem; }
+.graphical-timeline { min-width: 0; }
+.timeline-toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding: 0 20px 12px; font-size:12px; }
+.timeline-toolbar select { background:#12232b; border:1px solid #40515e; border-radius:8px; padding:6px; max-width:100%; }
+.timeline-toolbar button { padding:5px 9px; font-size:11px; }
+.timeline-window { padding:0 20px 12px; overflow-wrap:anywhere; }
+.timeline-chart { display:grid; grid-template-columns:48px minmax(0,1fr); padding:0 18px 12px; }
+.timeline-lane-row { display:contents; }
+.timeline-lane-title { font-size:11px; color:#adbec8; align-self:center; }
+.timeline-axis { position:relative; height:36px; overflow:hidden; }
+.history .timeline-axis time { position:absolute; transform:translateX(-50%); margin:0; max-width:72px; white-space:nowrap; font-size:10px; color:#9eb7c3; }
+.timeline-lane { position:relative; height:44px; border-bottom:1px solid #2a3d49; background:#0d1921; }
+.axis-gridline { position:absolute; top:0; bottom:0; border-left:1px solid #31414a; pointer-events:none; }
+.people-segment { position:absolute; top:10px; height:24px; border:0; border-radius:3px; overflow:hidden; min-width:2px; padding:0; color:#102624; font-size:10px; }
+.people-segment span { white-space:nowrap; padding:0 3px; }
+.people-known { background:#80d7c2; }.people-empty { background:#e1b884; }
+.people-unknown { background:repeating-linear-gradient(135deg,#334451,#334451 4px,#56636c 4px,#56636c 6px); color:white; }
+.timeline-event-marker { position:absolute; top:10px; transform:translateX(-50%); width:24px; height:26px; border-radius:7px; border:1px solid #52736f; background:#183f40; color:#a4eddf; font-size:11px; cursor:pointer; }
+.marker-gesture { border-color:#706991; color:#dfd2ff; background:#312e45; }.marker-state { background:#36414a; color:#e1e9ed; }
+.timeline-event-marker:focus-visible,.people-segment:focus-visible { outline:2px solid #81e5cd; outline-offset:3px; z-index:2; }
+.timeline-selection { padding:10px 20px; font-size:12px; background:#1c3039; overflow-wrap:anywhere; }
+.timeline-detail-title { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; padding:12px 20px; font-size:12px; color:#b9cbd5; }
+@media (max-width: 600px) { .history .event-timeline { padding-left: 1rem; padding-right: 1rem; } .timeline-content time { text-align: left; white-space: normal; } }

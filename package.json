@@ -18,7 +18,10 @@
     "check:combined": "node scripts/prepare-models.mjs && node scripts/prepare-hands-fixture.mjs && node scripts/check-combined-browser.mjs",
     "check:unified": "node scripts/prepare-models.mjs && node scripts/prepare-hands-fixture.mjs && node scripts/check-unified-browser.mjs",
     "check:gestures": "node scripts/prepare-models.mjs && node scripts/prepare-gesture-fixtures.mjs && node scripts/check-gesture-browser.mjs",
-    "check:sounds": "node scripts/check-earshot-browser.mjs"
+    "check:sounds": "node scripts/check-earshot-browser.mjs",
+    "check:timeline": "node scripts/check-timeline-browser.mjs",
+    "check:assets": "node scripts/check-local-assets.mjs",
+    "check:drink": "node scripts/prepare-hands-fixture.mjs && node scripts/check-drink-diagnostics.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "0.10.32",

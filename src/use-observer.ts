@@ -1,3 +1,4 @@
+import {captureFreshFrame} from "./event-snapshots";
 import {GestureEpisodes} from "./gestures";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -31,6 +32,7 @@ export function useObserver(
   onEvents: (events: PulseEvent[]) => void,
 ) {
   const video = useRef<HTMLVideoElement>(null);
+  const lastFreshFrame = useRef(-Infinity);
   const worker = useRef<Worker | MainFaceRunner | null>(null);
   const retryCurrent = useRef<(() => void) | null>(null);
   const [faceStage, setFaceStage] = useState<FaceStage | null>(null);
@@ -536,6 +538,7 @@ export function useObserver(
             if (data.hiddenAtCapture && document.hidden)
               captureStats.current.hiddenResults++;
             setCapture({ ...captureStats.current });
+            lastFreshFrame.current = data.captured;
             setEvidence(data.evidence);
             setAnalysis(data.analysis);
             setOverlays(data.overlays ?? null);
@@ -735,6 +738,7 @@ export function useObserver(
   }
   return {
     video,
+    captureEventFrame: () => captureFreshFrame(video.current, lastFreshFrame.current, config.current.resultMaxAgeMs),
     engine: engine.current,
     status,
     message,

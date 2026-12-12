@@ -42,17 +42,17 @@ describe("bounded observation replay", () => {
   });
   it("does not accrue time across missing evidence or stale gaps", () => {
     const e = new Engine();
-    const on = frame({ phone: true });
+    const on = frame({ overlap: true });
     e.update(on, 0, config);
     e.update(on, 800, config);
     e.update(on, 1100, config);
-    expect(e.states.phone.total).toBe(300);
-    e.update(frame({ people: null, phone: null }), 1400, config);
+    expect(e.states.overlap.total).toBe(300);
+    e.update(frame({ people: null, overlap: null }), 1400, config);
     e.update(on, 1800, config);
-    expect(e.states.phone.total).toBe(300);
+    expect(e.states.overlap.total).toBe(300);
     e.update(on, 5000, config);
-    expect(e.states.phone.total).toBe(300);
-    expect(e.states.phone.active).toBe(false);
+    expect(e.states.overlap.total).toBe(300);
+    expect(e.states.overlap.active).toBe(false);
   });
   it("counts drinking only after visible approach, dwell and withdrawal", () => {
     const e = new Engine();

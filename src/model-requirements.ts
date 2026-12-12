@@ -13,15 +13,14 @@ export function modelRequirements(s: Settings) {
   if (s.faceVerification)
     return { objects: false, face: true, hands: false, pose: false };
   return {
-    objects: s.count || s.empty || (s.noface && s.empty) || s.phone || s.drink,
+    objects: s.count || s.empty || (s.noface && s.empty) || s.drink,
     face:
       s.ratio ||
       s.overlap ||
       s.faceOverlay ||
       (s.noface && s.empty) ||
-      s.phone ||
       s.drink,
-    hands: s.ratio || s.overlap || s.handsOverlay || s.gestureRecognition,
+    hands: s.ratio || s.overlap || s.handsOverlay || s.gestureRecognition || s.drink,
     pose: s.poseOverlay,
   };
 }
